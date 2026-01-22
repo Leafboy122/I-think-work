@@ -1,0 +1,2031 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local CoreGui = game:GetService("CoreGui")
+
+-- Remove key system - direct access
+print("Logged in, Welcome " .. LocalPlayer.Name)
+
+-- Global config
+getgenv().HOOK_CONFIG = {
+    JUMP_FORCE = 50,
+    FALL_CLAMP = 80,
+    SPINBOT_ENABLED = false,
+    INF_JUMP_ENABLED = false,
+    SPINBOT_SPEED = 0.5,
+    STEAL_SPEED_VAL = 1,
+    AUTO_STEAL_ENABLED = false,
+    PLAYER_ESP_ENABLED = false,
+    UNWALK_ENABLED = false,
+    MEDUSA_RANGE = 10,
+    AUTO_MEDUSA_ENABLED = false,
+    SPEED_VAL = 1,
+}
+        local Vector3_New = Vector3.new
+        Vector3_New(0, 0, 0)
+        local HOOK_ESP = Instance.new("Folder")
+        HOOK_ESP.Name = "HOOK_ESP"
+        local CoreGui = game:GetService("CoreGui")
+        HOOK_ESP.Parent = CoreGui
+        local Color3_FromRGB = Color3.fromRGB
+        local Color3_Value = Color3_FromRGB(0, 255, 255)
+        local Color3_Value_3 = Color3_FromRGB(25, 25, 25)
+        local Color3_Value_4 = Color3_FromRGB(255, 255, 255)
+        local HookHub = Instance.new("ScreenGui")
+        HookHub.Name = "HookHub"
+        game:GetService("CoreGui")
+        HookHub.Parent = CoreGui
+        local MainFrame = Instance.new("Frame")
+        MainFrame.Name = "MainFrame"
+        MainFrame.Parent = HookHub
+        MainFrame.BackgroundColor3 = Color3_FromRGB(12, 12, 12)
+        local UDim2_New = UDim2.new
+        MainFrame.Position = UDim2_New(0.5, -220, 0.5, -310)
+        MainFrame.Size = UDim2_New(0, 440, 0, 620)
+        MainFrame.Active = true
+        MainFrame.Draggable = true
+        local UICorner = Instance.new("UICorner")
+        UICorner.Parent = MainFrame
+        local UDim_New = UDim.new
+        UICorner.CornerRadius = UDim_New(0, 10)
+        local UIStroke = Instance.new("UIStroke")
+        UIStroke.Parent = MainFrame
+        UIStroke.Color = Color3_Value
+        UIStroke.Thickness = 2.5
+        UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+        local Frame_2 = Instance.new("Frame")
+        Frame_2.Parent = MainFrame
+        Frame_2.Size = UDim2_New(1, 0, 0, 75)
+        Frame_2.BackgroundTransparency = 1
+        local Frame_3 = Instance.new("Frame")
+        Frame_3.Parent = Frame_2
+        Frame_3.Size = UDim2_New(0, 65, 0, 30)
+        Frame_3.Position = UDim2_New(0, 15, 0, 25)
+        Frame_3.BackgroundColor3 = Color3_Value
+        local UICorner_2 = Instance.new("UICorner")
+        UICorner_2.Parent = Frame_3
+        UICorner_2.CornerRadius = UDim_New(0, 5)
+        local TextLabel = Instance.new("TextLabel")
+        TextLabel.Parent = Frame_3
+        TextLabel.Text = "Hook"
+        TextLabel.Size = UDim2_New(1, 0, 1, 0)
+        TextLabel.TextColor3 = Color3.new(0, 0, 0)
+        local Enum_Font = Enum.Font
+        TextLabel.Font = Enum_Font.GothamBold
+        TextLabel.TextSize = 18
+        TextLabel.BackgroundTransparency = 1
+        local TextLabel_2 = Instance.new("TextLabel")
+        TextLabel_2.Parent = Frame_2
+        TextLabel_2.Text = "DUELS"
+        TextLabel_2.Position = UDim2_New(0, 85, 0, 18)
+        TextLabel_2.Size = UDim2_New(0, 100, 0, 25)
+        TextLabel_2.TextColor3 = Color3_Value_4
+        TextLabel_2.Font = Enum_Font.GothamBold
+        TextLabel_2.TextSize = 22
+        local Enum_TextXAlignment = Enum.TextXAlignment
+        TextLabel_2.TextXAlignment = Enum_TextXAlignment.Left
+        TextLabel_2.BackgroundTransparency = 1
+        local TextLabel_3 = Instance.new("TextLabel")
+        TextLabel_3.Parent = Frame_2
+        TextLabel_3.Text = "discord.gg/hookhub"
+        TextLabel_3.Position = UDim2_New(0, 85, 0, 42)
+        TextLabel_3.Size = UDim2_New(0, 150, 0, 15)
+        TextLabel_3.TextColor3 = Color3_Value
+        TextLabel_3.Font = Enum_Font.GothamMedium
+        TextLabel_3.TextSize = 11
+        TextLabel_3.TextXAlignment = Enum_TextXAlignment.Left
+        TextLabel_3.BackgroundTransparency = 1
+        local SeparatorLine = Instance.new("Frame")
+        SeparatorLine.Parent = Frame_2
+        SeparatorLine.Name = "SeparatorLine"
+        SeparatorLine.Size = UDim2_New(1, 0, 0, 1)
+        SeparatorLine.Position = UDim2_New(0, 0, 0, 72)
+        SeparatorLine.BackgroundColor3 = Color3_Value
+        SeparatorLine.BorderSizePixel = 0
+        local UIStroke_2 = Instance.new("UIStroke")
+        UIStroke_2.Parent = SeparatorLine
+        UIStroke_2.Color = Color3_Value
+        UIStroke_2.Thickness = 1.5
+        UIStroke_2.Transparency = 0.6
+        local TextLabel_4 = Instance.new("TextLabel")
+        TextLabel_4.Parent = MainFrame
+        TextLabel_4.Text = "COMBAT"
+        TextLabel_4.Size = UDim2_New(0, 205, 0, 25)
+        TextLabel_4.Position = UDim2_New(0, 15, 0, 80)
+        TextLabel_4.TextColor3 = Color3_Value
+        TextLabel_4.Font = Enum_Font.GothamBold
+        TextLabel_4.TextSize = 14
+        TextLabel_4.BackgroundTransparency = 1
+        local TextLabel_5 = Instance.new("TextLabel")
+        TextLabel_5.Parent = MainFrame
+        TextLabel_5.Text = "MOVEMENT"
+        TextLabel_5.Size = UDim2_New(0, 205, 0, 25)
+        TextLabel_5.Position = UDim2_New(0, 230, 0, 80)
+        TextLabel_5.TextColor3 = Color3_Value
+        TextLabel_5.Font = Enum_Font.GothamBold
+        TextLabel_5.TextSize = 14
+        TextLabel_5.BackgroundTransparency = 1
+        local ScrollingFrame = Instance.new("ScrollingFrame")
+        ScrollingFrame.Parent = MainFrame
+        ScrollingFrame.Position = UDim2_New(0, 15, 0, 110)
+        ScrollingFrame.Size = UDim2_New(0, 200, 1, -175)
+        ScrollingFrame.BackgroundTransparency = 1
+        ScrollingFrame.ScrollBarThickness = 3
+        ScrollingFrame.ScrollBarImageColor3 = Color3_Value
+        local UIListLayout = Instance.new("UIListLayout")
+        UIListLayout.Parent = ScrollingFrame
+        UIListLayout.Padding = UDim_New(0, 8)
+        local Enum_HorizontalAlignment = Enum.HorizontalAlignment
+        UIListLayout.HorizontalAlignment = Enum_HorizontalAlignment.Center
+        local ScrollingFrame_2 = Instance.new("ScrollingFrame")
+        ScrollingFrame_2.Parent = MainFrame
+        ScrollingFrame_2.Position = UDim2_New(0, 230, 0, 110)
+        ScrollingFrame_2.Size = UDim2_New(0, 200, 1, -175)
+        ScrollingFrame_2.BackgroundTransparency = 1
+        ScrollingFrame_2.ScrollBarThickness = 3
+        ScrollingFrame_2.ScrollBarImageColor3 = Color3_Value
+        local UIListLayout_2 = Instance.new("UIListLayout")
+        UIListLayout_2.Parent = ScrollingFrame_2
+        UIListLayout_2.Padding = UDim_New(0, 8)
+        UIListLayout_2.HorizontalAlignment = Enum_HorizontalAlignment.Center
+        local AbsoluteContentSize = UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize")
+        UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize")
+        local Connection
+        Connection = AbsoluteContentSize:Connect(function()
+            ScrollingFrame.CanvasSize = UDim2_New(0, 0, 0, 1100)
+        end)
+        UIListLayout_2:GetPropertyChangedSignal("AbsoluteContentSize")
+        local Connection_2
+        Connection_2 = UIListLayout_2:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+            ScrollingFrame_2.CanvasSize = UDim2_New(0, 0, 0, 1100)
+        end)
+        local Frame_5 = Instance.new("Frame")
+        Frame_5.Parent = ScrollingFrame
+        Frame_5.Size = UDim2_New(0, 190, 0, 36)
+        Frame_5.BackgroundColor3 = Color3_Value_3
+        Instance.new("UICorner").Parent = Frame_5
+        local TextLabel_6 = Instance.new("TextLabel")
+        TextLabel_6.Parent = Frame_5
+        TextLabel_6.Text = "Speed Boost"
+        TextLabel_6.Size = UDim2_New(1, 0, 1, 0)
+        TextLabel_6.TextColor3 = Color3_Value_4
+        TextLabel_6.Font = Enum_Font.GothamMedium
+        TextLabel_6.TextSize = 11
+        TextLabel_6.TextXAlignment = Enum_TextXAlignment.Center
+        TextLabel_6.BackgroundTransparency = 1
+        local TextButton = Instance.new("TextButton")
+        TextButton.Parent = Frame_5
+        TextButton.Size = UDim2_New(0, 34, 0, 18)
+        TextButton.Position = UDim2_New(1, -42, 0.5, -9)
+        TextButton.BackgroundColor3 = Color3_FromRGB(50, 50, 50)
+        TextButton.Text = ""
+        local UICorner_4 = Instance.new("UICorner")
+        UICorner_4.Parent = TextButton
+        UICorner_4.CornerRadius = UDim_New(1, 0)
+        local Frame_6 = Instance.new("Frame")
+        Frame_6.Parent = TextButton
+        Frame_6.Size = UDim2_New(0, 14, 0, 14)
+        Frame_6.Position = UDim2_New(0, 2, 0.5, -7)
+        Frame_6.BackgroundColor3 = Color3_Value_4
+        Instance.new("UICorner").Parent = Frame_6
+        local Connection_3
+        Connection_3 = TextButton.MouseButton1Click:Connect(function()
+            local UDim2_Value_137 = UDim2_New(1, -16, 0.5, -7)
+            if UDim2_Value_137 then -- ran, expr id 5, has no else.
+                Frame_6:TweenPosition(UDim2_Value_137, "Out", "Back", 0.2)
+                if Color3_Value then -- ran, expr id 6, has no else.
+                    TextButton.BackgroundColor3 = Color3_Value
+                    local Connection_36
+                    Connection_36 = RunService.Heartbeat:connect(function() -- args: DeltaTime_3
+                        local Character_11 = LocalPlayer.Character
+                        -- false
+                        if not Character_11 then -- didnt run, expr id 97, has no else.
+                        end
+                        local HumanoidRootPart_3 = Character_11:FindFirstChild("HumanoidRootPart")
+                        local Humanoid_6 = Character_11:FindFirstChild("Humanoid")
+                        -- false
+                        -- false
+                        if (not HumanoidRootPart_3 or not Humanoid_6); -- false then -- didnt run, expr id 98, has no else.
+                        end
+                        if (Humanoid_6.MoveDirection.Magnitude > 0.1); -- nil then -- didnt run, expr id 99, has an else.
+                        else
+                            HumanoidRootPart_3.AssemblyLinearVelocity = Vector3_New(0, HumanoidRootPart_3.AssemblyLinearVelocity.Y, 0)
+                        end
+                    end)
+                end
+            end
+        end)
+        local TextButton_2 = Instance.new("TextButton")
+        TextButton_2.Parent = Frame_5
+        TextButton_2.Size = UDim2_New(0, 32, 0, 20)
+        TextButton_2.Position = UDim2_New(0, 6, 0.5, -10)
+        TextButton_2.BackgroundColor3 = Color3_FromRGB(40, 40, 40)
+        TextButton_2.Text = "NONE"
+        TextButton_2.TextColor3 = Color3_Value
+        TextButton_2.Font = Enum_Font.GothamBold
+        TextButton_2.TextSize = 9
+        Instance.new("UICorner").Parent = TextButton_2
+        local Connection_4
+        Connection_4 = TextButton_2.MouseButton1Click:Connect(function()
+            TextButton_2.Text = "..."
+            local Connection_37
+            Connection_37 = UserInputService.InputBegan:connect(function(Input_17) -- args: Input_18, GameProcessedEvent_17
+                local Enum_UserInputType = Enum.UserInputType
+                -- false, eq id 24
+                if (Input_17.UserInputType == Enum_UserInputType.Keyboard) then -- didnt run, expr id 100, has no else.
+                end
+            end)
+        end)
+        local Connection_5
+        Connection_5 = UserInputService.InputBegan:Connect(function(Input, GameProcessedEvent) -- args: Input_2, GameProcessedEvent_2
+            -- false
+            -- local _ = not GameProcessedEvent and (unknown_value)
+        end)
+        local Frame_7 = Instance.new("Frame")
+        Frame_7.Parent = ScrollingFrame
+        Frame_7.Size = UDim2_New(0, 190, 0, 50)
+        Frame_7.BackgroundTransparency = 1
+        local TextLabel_7 = Instance.new("TextLabel")
+        TextLabel_7.Parent = Frame_7
+        TextLabel_7.Text = "Boost Speed"
+        TextLabel_7.Size = UDim2_New(1, 0, 0, 20)
+        TextLabel_7.TextColor3 = Color3_Value_4
+        TextLabel_7.Font = Enum_Font.Gotham
+        TextLabel_7.TextSize = 11
+        TextLabel_7.TextXAlignment = Enum_TextXAlignment.Center
+        TextLabel_7.BackgroundTransparency = 1
+        local TextLabel_8 = Instance.new("TextLabel")
+        TextLabel_8.Parent = Frame_7
+        TextLabel_8.Text = "1"
+        TextLabel_8.Size = UDim2_New(0, 30, 0, 20)
+        TextLabel_8.Position = UDim2_New(1, -35, 0, 0)
+        TextLabel_8.TextColor3 = Color3_Value
+        TextLabel_8.Font = Enum_Font.GothamBold
+        TextLabel_8.TextSize = 10
+        TextLabel_8.BackgroundTransparency = 1
+        local Frame_8 = Instance.new("Frame")
+        Frame_8.Parent = Frame_7
+        Frame_8.Size = UDim2_New(1, -10, 0, 6)
+        Frame_8.Position = UDim2_New(0, 5, 0, 32)
+        Frame_8.BackgroundColor3 = Color3_Value_3
+        Instance.new("UICorner").Parent = Frame_8
+        local Frame_9 = Instance.new("Frame")
+        Frame_9.Parent = Frame_8
+        Frame_9.Size = UDim2_New(0, 0, 1, 0)
+        Frame_9.BackgroundColor3 = Color3_Value
+        Instance.new("UICorner").Parent = Frame_9
+        local Frame_10 = Instance.new("Frame")
+        Frame_10.Parent = Frame_9
+        Frame_10.Size = UDim2_New(0, 12, 0, 12)
+        Frame_10.Position = UDim2_New(1, -6, 0.5, -6)
+        Frame_10.BackgroundColor3 = Color3_Value_4
+        Instance.new("UICorner").Parent = Frame_10
+        local TextButton_3 = Instance.new("TextButton")
+        TextButton_3.Parent = Frame_8
+        TextButton_3.Size = UDim2_New(1, 0, 1, 0)
+        TextButton_3.BackgroundTransparency = 1
+        TextButton_3.Text = ""
+        local Connection_6
+        Connection_6 = TextButton_3.MouseButton1Down:Connect(function() -- args: X, Y
+            local Connection_38
+            Connection_38 = RunService.RenderStepped:Connect(function() -- args: DeltaTime_4
+                local var43 = UserInputService:GetMouseLocation().X - 1920 / 1920
+                error("[internal]:1999: invalid argument #1 to 'clamp' (number expected, got boolean)")
+            end)
+            local Connection_39
+            Connection_39 = UserInputService.InputEnded:Connect(function(Input_19) -- args: Input_20, GameProcessedEvent_18
+                local var45 = (Input_19.UserInputType == Enum_UserInputType.MouseButton1)
+                -- false, eq id 25
+                -- true
+                if not var45 then -- ran, expr id 101, has an else.
+                end
+            end)
+        end)
+        local Frame_11 = Instance.new("Frame")
+        Frame_11.Parent = ScrollingFrame
+        Frame_11.Size = UDim2_New(0, 190, 0, 36)
+        Frame_11.BackgroundColor3 = Color3_Value_3
+        Instance.new("UICorner").Parent = Frame_11
+        local TextLabel_9 = Instance.new("TextLabel")
+        TextLabel_9.Parent = Frame_11
+        TextLabel_9.Text = "Anti Ragdoll"
+        TextLabel_9.Size = UDim2_New(1, 0, 1, 0)
+        TextLabel_9.TextColor3 = Color3_Value_4
+        TextLabel_9.Font = Enum_Font.GothamMedium
+        TextLabel_9.TextSize = 11
+        TextLabel_9.TextXAlignment = Enum_TextXAlignment.Center
+        TextLabel_9.BackgroundTransparency = 1
+        local TextButton_4 = Instance.new("TextButton")
+        TextButton_4.Parent = Frame_11
+        TextButton_4.Size = UDim2_New(0, 34, 0, 18)
+        TextButton_4.Position = UDim2_New(1, -42, 0.5, -9)
+        TextButton_4.BackgroundColor3 = Color3_FromRGB(50, 50, 50)
+        TextButton_4.Text = ""
+        local UICorner_11 = Instance.new("UICorner")
+        UICorner_11.Parent = TextButton_4
+        UICorner_11.CornerRadius = UDim_New(1, 0)
+        local Frame_12 = Instance.new("Frame")
+        Frame_12.Parent = TextButton_4
+        Frame_12.Size = UDim2_New(0, 14, 0, 14)
+        Frame_12.Position = UDim2_New(0, 2, 0.5, -7)
+        Frame_12.BackgroundColor3 = Color3_Value_4
+        Instance.new("UICorner").Parent = Frame_12
+        local Connection_7
+        Connection_7 = TextButton_4.MouseButton1Click:Connect(function()
+            local UDim2_Value_138 = UDim2_New(1, -16, 0.5, -7)
+            if UDim2_Value_138 then -- ran, expr id 7, has no else.
+                Frame_12:TweenPosition(UDim2_Value_138, "Out", "Back", 0.2)
+                if Color3_Value then -- ran, expr id 8, has no else.
+                    TextButton_4.BackgroundColor3 = Color3_Value
+                    local Character_2 = LocalPlayer.Character
+                    local _ = not Character_2
+                    -- false
+                    if Character_2 then -- ran, expr id 9, has an else.
+                        local Humanoid = Character_2:FindFirstChildOfClass("Humanoid")
+                        -- false
+                        if not Humanoid then -- didnt run, expr id 10, has no else.
+                        end
+                        Humanoid.MaxHealth = math.huge
+                        Humanoid.Health = math.huge
+                        local _ = Humanoid.HealthChanged.Connect(Humanoid.HealthChanged, function()
+                            local Health = Humanoid.Health;
+                            local var46 = (Health < math.huge); -- false
+                            if var46 then -- didnt run, expr id 102, has no else.
+                            end
+                        end)
+                        local Connection_40
+                        Connection_40 = RunService.Heartbeat:connect(function() -- args: DeltaTime_5
+                            local Character_12 = LocalPlayer.Character
+                            local _ = not Character_12
+                            -- false
+                            if Character_12 then -- ran, expr id 103, has an else.
+                                local HumanoidRootPart_4 = Character_12:FindFirstChild("HumanoidRootPart")
+                                -- false
+                                -- false
+                                if (not HumanoidRootPart_4 or not HumanoidRootPart_4.Parent); -- false then -- didnt run, expr id 104, has no else.
+                                end
+                            end
+                        end)
+                        local Connection_41
+                        Connection_41 = RunService.Heartbeat:connect(function() -- args: DeltaTime_6
+                            local Character_13 = LocalPlayer.Character
+                            -- false
+                            if not Character_13 then -- didnt run, expr id 105, has no else.
+                            end
+                            -- false
+                            if not Character_13 then -- didnt run, expr id 106, has no else.
+                            end
+                            local Humanoid_7 = Character_13:FindFirstChildOfClass("Humanoid")
+                            -- false
+                            if not Humanoid_7 then -- didnt run, expr id 107, has no else.
+                            end
+                            local State = Humanoid_7:GetState()
+                            -- false, eq id 26
+                            if (State == Enum_HumanoidStateType.FallingDown) then -- didnt run, expr id 108, has no else.
+                            end
+                            -- false, eq id 27
+                            if (State == Enum_HumanoidStateType.Physics) then -- didnt run, expr id 109, has no else.
+                            end
+                            local State_is_GettingUp = (State == Enum_HumanoidStateType.GettingUp)
+                            -- false, eq id 28
+                            -- local _ = State_is_GettingUp and (unknown_value)
+                            -- true
+                            local var53 = (not State_is_GettingUp and false); -- false
+                            if var53 then -- didnt run, expr id 110, has no else.
+                            end
+                        end)
+                        -- false
+                        if not UserInputService.KeyboardEnabled then -- didnt run, expr id 11, has an else.
+                        else
+                            local Connection_42
+                            Connection_42 = UserInputService.InputBegan:connect(function(Input_21, GameProcessedEvent_19) -- args: Input_22, GameProcessedEvent_20
+                                -- local _ = GameProcessedEvent_19 or (unknown_value)
+                                -- false
+                                if not GameProcessedEvent_19 then -- didnt run, expr id 111, has an else.
+                                else
+                                end
+                            end)
+                            local Connection_43
+                            Connection_43 = UserInputService.InputEnded:connect(function(Input_23, GameProcessedEvent_21) -- args: Input_24, GameProcessedEvent_22
+                                -- local _ = GameProcessedEvent_21 or (unknown_value)
+                                -- false
+                                if not GameProcessedEvent_21 then -- didnt run, expr id 112, has an else.
+                                else
+                                end
+                            end)
+                            local Connection_44
+                            Connection_44 = LocalPlayer.CharacterAdded:connect(function() -- args: Character_14
+                                task.wait(1)
+                                local Character_15 = LocalPlayer.Character
+                                local _ = not Character_15
+                                -- false
+                                if Character_15 then -- ran, expr id 113, has an else.
+                                    local Humanoid_8 = Character_15:FindFirstChildOfClass("Humanoid")
+                                    -- false
+                                    if not Humanoid_8 then -- didnt run, expr id 114, has no else.
+                                    end
+                                    Humanoid_8.MaxHealth = math.huge
+                                    Humanoid_8.Health = math.huge
+                                    local _ = Humanoid_8.HealthChanged.Connect(Humanoid_8.HealthChanged, function()
+                                        local Health_2 = Humanoid_8.Health;
+                                        local var147 = (Health_2 < math.huge); -- false
+                                        if var147 then -- didnt run, expr id 198, has no else.
+                                        end
+                                    end)
+                                end
+                            end)
+                        end
+                    end
+                end
+            end
+        end)
+        local Frame_13 = Instance.new("Frame")
+        Frame_13.Parent = ScrollingFrame
+        Frame_13.Size = UDim2_New(0, 190, 0, 36)
+        Frame_13.BackgroundColor3 = Color3_Value_3
+        Instance.new("UICorner").Parent = Frame_13
+        local TextLabel_10 = Instance.new("TextLabel")
+        TextLabel_10.Parent = Frame_13
+        TextLabel_10.Text = "Hit While Stealing"
+        TextLabel_10.Size = UDim2_New(1, 0, 1, 0)
+        TextLabel_10.TextColor3 = Color3_Value_4
+        TextLabel_10.Font = Enum_Font.GothamMedium
+        TextLabel_10.TextSize = 11
+        TextLabel_10.TextXAlignment = Enum_TextXAlignment.Center
+        TextLabel_10.BackgroundTransparency = 1
+        local TextButton_5 = Instance.new("TextButton")
+        TextButton_5.Parent = Frame_13
+        TextButton_5.Size = UDim2_New(0, 34, 0, 18)
+        TextButton_5.Position = UDim2_New(1, -42, 0.5, -9)
+        TextButton_5.BackgroundColor3 = Color3_FromRGB(50, 50, 50)
+        TextButton_5.Text = ""
+        local UICorner_14 = Instance.new("UICorner")
+        UICorner_14.Parent = TextButton_5
+        UICorner_14.CornerRadius = UDim_New(1, 0)
+        local Frame_14 = Instance.new("Frame")
+        Frame_14.Parent = TextButton_5
+        Frame_14.Size = UDim2_New(0, 14, 0, 14)
+        Frame_14.Position = UDim2_New(0, 2, 0.5, -7)
+        Frame_14.BackgroundColor3 = Color3_Value_4
+        Instance.new("UICorner").Parent = Frame_14
+        local Connection_8
+        Connection_8 = TextButton_5.MouseButton1Click:Connect(function()
+            local UDim2_Value_139 = UDim2_New(1, -16, 0.5, -7)
+            if UDim2_Value_139 then -- ran, expr id 12, has no else.
+                Frame_14:TweenPosition(UDim2_Value_139, "Out", "Back", 0.2)
+                if Color3_Value then -- ran, expr id 13, has no else.
+                    TextButton_5.BackgroundColor3 = Color3_Value
+                    for i, v in pairs(game:GetDescendants()) do
+                        -- false, eq id 1
+                        if (i == nil) then -- didnt run, expr id 14, has an else.
+                        else
+                            -- false, eq id 2
+                            -- local _ = (v.Name == "UseItem") and (unknown_value)
+                        end
+                    end
+                    local Connection_45
+                    Connection_45 = RunService.RenderStepped:connect(function() -- args: DeltaTime_7
+                        local Character_16 = LocalPlayer.Character
+                        -- false
+                        if not Character_16 then -- didnt run, expr id 115, has no else.
+                        end
+                        local HumanoidRootPart_5 = Character_16:FindFirstChild("HumanoidRootPart")
+                        -- false
+                        if not HumanoidRootPart_5 then -- didnt run, expr id 116, has no else.
+                        end
+                        local Backpack = LocalPlayer:FindFirstChild("Backpack")
+                        -- false
+                        if not Backpack then -- didnt run, expr id 117, has no else.
+                        end
+                        local Bat = Backpack:FindFirstChild("Bat")
+                        if Bat then -- ran, expr id 118, has no else.
+                            local _ = not Bat
+                            -- false
+                            if Bat then -- ran, expr id 119, has an else.
+                                for i_20, v_20 in ipairs(Players:GetPlayers()) do
+                                    -- false, eq id 29
+                                    if (i_20 == nil) then -- didnt run, expr id 120, has an else.
+                                    else
+                                        -- true, eq id 30
+                                        if ((v_20 ~= LocalPlayer) and v_20.Character); -- Character_17 then -- ran, expr id 121, has no else.
+                                            local _call54 = v_20.Character.FindFirstChild(v_20.Character, "HumanoidRootPart")
+                                            if (_call54 and (HumanoidRootPart_5.Position - _call54.Position.Magnitude <= 4); -- nil); -- nil then -- didnt run, expr id 122, has no else.
+                                            end
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                    end)
+                end
+            end
+        end)
+        local TextButton_6 = Instance.new("TextButton")
+        TextButton_6.Parent = Frame_13
+        TextButton_6.Size = UDim2_New(0, 32, 0, 20)
+        TextButton_6.Position = UDim2_New(0, 6, 0.5, -10)
+        TextButton_6.BackgroundColor3 = Color3_FromRGB(40, 40, 40)
+        TextButton_6.Text = "NONE"
+        TextButton_6.TextColor3 = Color3_Value
+        TextButton_6.Font = Enum_Font.GothamBold
+        TextButton_6.TextSize = 9
+        Instance.new("UICorner").Parent = TextButton_6
+        local Connection_9
+        Connection_9 = TextButton_6.MouseButton1Click:Connect(function()
+            TextButton_6.Text = "..."
+            local Connection_46
+            Connection_46 = UserInputService.InputBegan:connect(function(Input_25) -- args: Input_26, GameProcessedEvent_23
+                -- false, eq id 31
+                if (Input_25.UserInputType == Enum_UserInputType.Keyboard) then -- didnt run, expr id 123, has no else.
+                end
+            end)
+        end)
+        local Connection_10
+        Connection_10 = UserInputService.InputBegan:connect(function(Input_3, GameProcessedEvent_3) -- args: Input_4, GameProcessedEvent_4
+            -- false
+            -- local _ = not GameProcessedEvent_3 and (unknown_value)
+        end)
+        local Frame_15 = Instance.new("Frame")
+        Frame_15.Parent = ScrollingFrame
+        Frame_15.Size = UDim2_New(0, 190, 0, 36)
+        Frame_15.BackgroundColor3 = Color3_Value_3
+        Instance.new("UICorner").Parent = Frame_15
+        local TextLabel_11 = Instance.new("TextLabel")
+        TextLabel_11.Parent = Frame_15
+        TextLabel_11.Text = "Auto Medusa"
+        TextLabel_11.Size = UDim2_New(1, 0, 1, 0)
+        TextLabel_11.TextColor3 = Color3_Value_4
+        TextLabel_11.Font = Enum_Font.GothamMedium
+        TextLabel_11.TextSize = 11
+        TextLabel_11.TextXAlignment = Enum_TextXAlignment.Center
+        TextLabel_11.BackgroundTransparency = 1
+        local TextButton_7 = Instance.new("TextButton")
+        TextButton_7.Parent = Frame_15
+        TextButton_7.Size = UDim2_New(0, 34, 0, 18)
+        TextButton_7.Position = UDim2_New(1, -42, 0.5, -9)
+        TextButton_7.BackgroundColor3 = Color3_FromRGB(50, 50, 50)
+        TextButton_7.Text = ""
+        local UICorner_18 = Instance.new("UICorner")
+        UICorner_18.Parent = TextButton_7
+        UICorner_18.CornerRadius = UDim_New(1, 0)
+        local Frame_16 = Instance.new("Frame")
+        Frame_16.Parent = TextButton_7
+        Frame_16.Size = UDim2_New(0, 14, 0, 14)
+        Frame_16.Position = UDim2_New(0, 2, 0.5, -7)
+        Frame_16.BackgroundColor3 = Color3_Value_4
+        Instance.new("UICorner").Parent = Frame_16
+        local Connection_11
+        Connection_11 = TextButton_7.MouseButton1Click:Connect(function()
+            local UDim2_Value_140 = UDim2_New(1, -16, 0.5, -7)
+            if UDim2_Value_140 then -- ran, expr id 15, has no else.
+                Frame_16:TweenPosition(UDim2_Value_140, "Out", "Back", 0.2)
+                if Color3_Value then -- ran, expr id 16, has no else.
+                    TextButton_7.BackgroundColor3 = Color3_Value
+                    local Connection_47
+                    Connection_47 = RunService.Heartbeat:connect(function() -- args: DeltaTime_8
+                        local Character_20 = LocalPlayer.Character
+                        -- false
+                        local HumanoidRootPart_6 = Character_20:FindFirstChild("HumanoidRootPart")
+                        -- false
+                        -- true
+                        if not (not Character_20 or not HumanoidRootPart_6); -- false then -- ran, expr id 124, has an else.
+                            -- false
+                            if not LocalPlayer:FindFirstChild("Backpack") then -- didnt run, expr id 125, has an else.
+                            else
+                                for i_21, v_21 in pairs(Backpack:GetChildren()) do
+                                    -- false, eq id 32
+                                    if (i_21 == nil) then -- didnt run, expr id 126, has an else.
+                                    else
+                                        local Tool = v_21:IsA("Tool")
+                                        local _call62 = v_21.Name.lower(v_21.Name).find(v_21.Name.lower(v_21.Name), "medusa")
+                                        -- local _ = _call62 or (unknown_value)
+                                        local var63 = (Tool and _call62); -- _call62
+                                        if var63 then -- ran, expr id 127, has no else.
+                                            -- false
+                                            if not v_21 then -- didnt run, expr id 128, has no else.
+                                            end
+                                            local ReplicatedStorage = game:GetService("ReplicatedStorage")
+                                            for i_22, v_22 in pairs(ReplicatedStorage:GetChildren()) do
+                                                -- false, eq id 33
+                                                if (i_22 == nil) then -- didnt run, expr id 129, has an else.
+                                                else
+                                                local RemoteEvent = v_22:IsA("RemoteEvent")
+                                                -- local _ = RemoteEvent or (unknown_value)
+                                                -- false, eq id 34
+                                                -- false, eq id 35
+                                                -- false, eq id 36
+                                                local var65 = (RemoteEvent and (((v_22.Name == "UseItem") or (v_22.Name == "UseTool")); -- false or (v_22.Name == "RemoteEvent")); -- false); -- false
+                                                -- true
+                                                if not var65 then -- ran, expr id 130, has an else.
+                                                end
+                                                end
+                                                for i_23, v_23 in pairs(Players:GetPlayers()) do
+                                                -- false, eq id 37
+                                                if (i_23 == nil) then -- didnt run, expr id 131, has an else.
+                                                else
+                                                -- true, eq id 38
+                                                -- false
+                                                if not ((v_23 ~= LocalPlayer) and v_23.Character); -- Character_21 then -- didnt run, expr id 132, has an else.
+                                                else
+                                                local _call67 = v_23.Character.FindFirstChild(v_23.Character, "HumanoidRootPart")
+                                                if _call67 then -- ran, expr id 133, has no else.
+                                                if (HumanoidRootPart_6.Position - _call67.Position.Magnitude <= 10); -- nil then -- didnt run, expr id 134, has no else.
+                                                end
+                                                end
+                                                end
+                                                    end
+                                                end
+                                            end
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                    end)
+                end
+            end
+        end)
+        local Frame_17 = Instance.new("Frame")
+        Frame_17.Parent = ScrollingFrame
+        Frame_17.Size = UDim2_New(0, 190, 0, 50)
+        Frame_17.BackgroundTransparency = 1
+        local TextLabel_12 = Instance.new("TextLabel")
+        TextLabel_12.Parent = Frame_17
+        TextLabel_12.Text = "Medusa Range"
+        TextLabel_12.Size = UDim2_New(1, 0, 0, 20)
+        TextLabel_12.TextColor3 = Color3_Value_4
+        TextLabel_12.Font = Enum_Font.Gotham
+        TextLabel_12.TextSize = 11
+        TextLabel_12.TextXAlignment = Enum_TextXAlignment.Center
+        TextLabel_12.BackgroundTransparency = 1
+        local TextLabel_13 = Instance.new("TextLabel")
+        TextLabel_13.Parent = Frame_17
+        TextLabel_13.Text = "1"
+        TextLabel_13.Size = UDim2_New(0, 30, 0, 20)
+        TextLabel_13.Position = UDim2_New(1, -35, 0, 0)
+        TextLabel_13.TextColor3 = Color3_Value
+        TextLabel_13.Font = Enum_Font.GothamBold
+        TextLabel_13.TextSize = 10
+        TextLabel_13.BackgroundTransparency = 1
+        local Frame_18 = Instance.new("Frame")
+        Frame_18.Parent = Frame_17
+        Frame_18.Size = UDim2_New(1, -10, 0, 6)
+        Frame_18.Position = UDim2_New(0, 5, 0, 32)
+        Frame_18.BackgroundColor3 = Color3_Value_3
+        Instance.new("UICorner").Parent = Frame_18
+        local Frame_19 = Instance.new("Frame")
+        Frame_19.Parent = Frame_18
+        Frame_19.Size = UDim2_New(0, 0, 1, 0)
+        Frame_19.BackgroundColor3 = Color3_Value
+        Instance.new("UICorner").Parent = Frame_19
+        local Frame_20 = Instance.new("Frame")
+        Frame_20.Parent = Frame_19
+        Frame_20.Size = UDim2_New(0, 12, 0, 12)
+        Frame_20.Position = UDim2_New(1, -6, 0.5, -6)
+        Frame_20.BackgroundColor3 = Color3_Value_4
+        Instance.new("UICorner").Parent = Frame_20
+        local TextButton_8 = Instance.new("TextButton")
+        TextButton_8.Parent = Frame_18
+        TextButton_8.Size = UDim2_New(1, 0, 1, 0)
+        TextButton_8.BackgroundTransparency = 1
+        TextButton_8.Text = ""
+        local Connection_12
+        Connection_12 = TextButton_8.MouseButton1Down:Connect(function() -- args: X_2, Y_2
+            local Connection_48
+            Connection_48 = RunService.RenderStepped:connect(function() -- args: DeltaTime_9
+                local var72 = math.clamp(UserInputService:GetMouseLocation().X - 1920 / 1920, 0, 1)
+                Frame_19.Size = UDim2_New(var72, 0, 1, 0)
+                local var74 = 1 + 19 * var72
+                TextLabel_13.Text = tostring(math.floor(var74))
+            end)
+            local Connection_49
+            Connection_49 = UserInputService.InputEnded:connect(function(Input_27) -- args: Input_28, GameProcessedEvent_24
+                -- false, eq id 39
+                -- true
+                if not (Input_27.UserInputType == Enum_UserInputType.MouseButton1) then -- ran, expr id 135, has an else.
+                end
+            end)
+        end)
+        local Frame_21 = Instance.new("Frame")
+        Frame_21.Parent = ScrollingFrame
+        Frame_21.Size = UDim2_New(0, 190, 0, 36)
+        Frame_21.BackgroundColor3 = Color3_Value_3
+        Instance.new("UICorner").Parent = Frame_21
+        local TextLabel_14 = Instance.new("TextLabel")
+        TextLabel_14.Parent = Frame_21
+        TextLabel_14.Text = "Spinbot"
+        TextLabel_14.Size = UDim2_New(1, 0, 1, 0)
+        TextLabel_14.TextColor3 = Color3_Value_4
+        TextLabel_14.Font = Enum_Font.GothamMedium
+        TextLabel_14.TextSize = 11
+        TextLabel_14.TextXAlignment = Enum_TextXAlignment.Center
+        TextLabel_14.BackgroundTransparency = 1
+        local TextButton_9 = Instance.new("TextButton")
+        TextButton_9.Parent = Frame_21
+        TextButton_9.Size = UDim2_New(0, 34, 0, 18)
+        TextButton_9.Position = UDim2_New(1, -42, 0.5, -9)
+        TextButton_9.BackgroundColor3 = Color3_FromRGB(50, 50, 50)
+        TextButton_9.Text = ""
+        local UICorner_24 = Instance.new("UICorner")
+        UICorner_24.Parent = TextButton_9
+        UICorner_24.CornerRadius = UDim_New(1, 0)
+        local Frame_22 = Instance.new("Frame")
+        Frame_22.Parent = TextButton_9
+        Frame_22.Size = UDim2_New(0, 14, 0, 14)
+        Frame_22.Position = UDim2_New(0, 2, 0.5, -7)
+        Frame_22.BackgroundColor3 = Color3_Value_4
+        Instance.new("UICorner").Parent = Frame_22
+        local Connection_13
+        Connection_13 = TextButton_9.MouseButton1Click:Connect(function()
+            local UDim2_Value_141 = UDim2_New(1, -16, 0.5, -7)
+            if UDim2_Value_141 then -- ran, expr id 17, has no else.
+                Frame_22:TweenPosition(UDim2_Value_141, "Out", "Back", 0.2)
+                if Color3_Value then -- ran, expr id 18, has no else.
+                    TextButton_9.BackgroundColor3 = Color3_Value
+                    local Connection_50
+                    Connection_50 = RunService.Heartbeat:connect(function() -- args: DeltaTime_10
+                        local Character_24 = LocalPlayer.Character
+                        -- false
+                        if not Character_24 then -- didnt run, expr id 136, has no else.
+                        end
+                        -- false
+                        -- false
+                        if (not Character_24:FindFirstChild("HumanoidRootPart") or not Character_24:FindFirstChild("Humanoid")); -- false then -- didnt run, expr id 137, has no else.
+                        end
+                        local var80 = tick()
+                        -- 1769107841.305996
+                        -- false
+                        if not (var80 - 0 > 5); -- true then -- didnt run, expr id 138, has an else.
+                        else
+                        end
+                    end)
+                end
+            end
+        end)
+        local TextButton_10 = Instance.new("TextButton")
+        TextButton_10.Parent = Frame_21
+        TextButton_10.Size = UDim2_New(0, 32, 0, 20)
+        TextButton_10.Position = UDim2_New(0, 6, 0.5, -10)
+        TextButton_10.BackgroundColor3 = Color3_FromRGB(40, 40, 40)
+        TextButton_10.Text = "NONE"
+        TextButton_10.TextColor3 = Color3_Value
+        TextButton_10.Font = Enum_Font.GothamBold
+        TextButton_10.TextSize = 9
+        Instance.new("UICorner").Parent = TextButton_10
+        local Connection_14
+        Connection_14 = TextButton_10.MouseButton1Click:Connect(function()
+            TextButton_10.Text = "..."
+            local Connection_51
+            Connection_51 = UserInputService.InputBegan:connect(function(Input_29) -- args: Input_30, GameProcessedEvent_25
+                -- false, eq id 40
+                if (Input_29.UserInputType == Enum_UserInputType.Keyboard) then -- didnt run, expr id 139, has no else.
+                end
+            end)
+        end)
+        local Connection_15
+        Connection_15 = UserInputService.InputBegan:connect(function(Input_5, GameProcessedEvent_5) -- args: Input_6, GameProcessedEvent_6
+            -- false
+            -- local _ = not GameProcessedEvent_5 and (unknown_value)
+        end)
+        local Frame_23 = Instance.new("Frame")
+        Frame_23.Parent = ScrollingFrame
+        Frame_23.Size = UDim2_New(0, 190, 0, 50)
+        Frame_23.BackgroundTransparency = 1
+        local TextLabel_15 = Instance.new("TextLabel")
+        TextLabel_15.Parent = Frame_23
+        TextLabel_15.Text = "Spin Speed"
+        TextLabel_15.Size = UDim2_New(1, 0, 0, 20)
+        TextLabel_15.TextColor3 = Color3_Value_4
+        TextLabel_15.Font = Enum_Font.Gotham
+        TextLabel_15.TextSize = 11
+        TextLabel_15.TextXAlignment = Enum_TextXAlignment.Center
+        TextLabel_15.BackgroundTransparency = 1
+        local TextLabel_16 = Instance.new("TextLabel")
+        TextLabel_16.Parent = Frame_23
+        TextLabel_16.Text = "0"
+        TextLabel_16.Size = UDim2_New(0, 30, 0, 20)
+        TextLabel_16.Position = UDim2_New(1, -35, 0, 0)
+        TextLabel_16.TextColor3 = Color3_Value
+        TextLabel_16.Font = Enum_Font.GothamBold
+        TextLabel_16.TextSize = 10
+        TextLabel_16.BackgroundTransparency = 1
+        local Frame_24 = Instance.new("Frame")
+        Frame_24.Parent = Frame_23
+        Frame_24.Size = UDim2_New(1, -10, 0, 6)
+        Frame_24.Position = UDim2_New(0, 5, 0, 32)
+        Frame_24.BackgroundColor3 = Color3_Value_3
+        Instance.new("UICorner").Parent = Frame_24
+        local Frame_25 = Instance.new("Frame")
+        Frame_25.Parent = Frame_24
+        Frame_25.Size = UDim2_New(0, 0, 1, 0)
+        Frame_25.BackgroundColor3 = Color3_Value
+        Instance.new("UICorner").Parent = Frame_25
+        local Frame_26 = Instance.new("Frame")
+        Frame_26.Parent = Frame_25
+        Frame_26.Size = UDim2_New(0, 12, 0, 12)
+        Frame_26.Position = UDim2_New(1, -6, 0.5, -6)
+        Frame_26.BackgroundColor3 = Color3_Value_4
+        Instance.new("UICorner").Parent = Frame_26
+        local TextButton_11 = Instance.new("TextButton")
+        TextButton_11.Parent = Frame_24
+        TextButton_11.Size = UDim2_New(1, 0, 1, 0)
+        TextButton_11.BackgroundTransparency = 1
+        TextButton_11.Text = ""
+        local Connection_16
+        Connection_16 = TextButton_11.MouseButton1Down:Connect(function() -- args: X_3, Y_3
+            local Connection_52
+            Connection_52 = RunService.RenderStepped:connect(function() -- args: DeltaTime_11
+                local var87 = math.clamp(UserInputService:GetMouseLocation().X - 1920 / 1920, 0, 1)
+                Frame_25.Size = UDim2_New(var87, 0, 1, 0)
+                TextLabel_16.Text = tostring(math.floor(0.1 + 1.9 * var87))
+            end)
+            local Connection_53
+            Connection_53 = UserInputService.InputEnded:connect(function(Input_31) -- args: Input_32, GameProcessedEvent_26
+                -- false, eq id 41
+                -- true
+                if not (Input_31.UserInputType == Enum_UserInputType.MouseButton1) then -- ran, expr id 140, has an else.
+                end
+            end)
+        end)
+        local Frame_27 = Instance.new("Frame")
+        Frame_27.Parent = ScrollingFrame
+        Frame_27.Size = UDim2_New(0, 190, 0, 36)
+        Frame_27.BackgroundColor3 = Color3_Value_3
+        Instance.new("UICorner").Parent = Frame_27
+        local TextLabel_17 = Instance.new("TextLabel")
+        TextLabel_17.Parent = Frame_27
+        TextLabel_17.Text = "Auto Steal"
+        TextLabel_17.Size = UDim2_New(1, 0, 1, 0)
+        TextLabel_17.TextColor3 = Color3_Value_4
+        TextLabel_17.Font = Enum_Font.GothamMedium
+        TextLabel_17.TextSize = 11
+        TextLabel_17.TextXAlignment = Enum_TextXAlignment.Center
+        TextLabel_17.BackgroundTransparency = 1
+        local TextButton_12 = Instance.new("TextButton")
+        TextButton_12.Parent = Frame_27
+        TextButton_12.Size = UDim2_New(0, 34, 0, 18)
+        TextButton_12.Position = UDim2_New(1, -42, 0.5, -9)
+        TextButton_12.BackgroundColor3 = Color3_FromRGB(50, 50, 50)
+        TextButton_12.Text = ""
+        local UICorner_31 = Instance.new("UICorner")
+        UICorner_31.Parent = TextButton_12
+        UICorner_31.CornerRadius = UDim_New(1, 0)
+        local Frame_28 = Instance.new("Frame")
+        Frame_28.Parent = TextButton_12
+        Frame_28.Size = UDim2_New(0, 14, 0, 14)
+        Frame_28.Position = UDim2_New(0, 2, 0.5, -7)
+        Frame_28.BackgroundColor3 = Color3_Value_4
+        Instance.new("UICorner").Parent = Frame_28
+        local Connection_17
+        Connection_17 = TextButton_12.MouseButton1Click:Connect(function()
+            local UDim2_Value_142 = UDim2_New(1, -16, 0.5, -7)
+            if UDim2_Value_142 then -- ran, expr id 19, has no else.
+                Frame_28:TweenPosition(UDim2_Value_142, "Out", "Back", 0.2)
+                if Color3_Value then -- ran, expr id 20, has no else.
+                    TextButton_12.BackgroundColor3 = Color3_Value
+                end
+            end
+        end)
+        local TextButton_13 = Instance.new("TextButton")
+        TextButton_13.Parent = Frame_27
+        TextButton_13.Size = UDim2_New(0, 32, 0, 20)
+        TextButton_13.Position = UDim2_New(0, 6, 0.5, -10)
+        TextButton_13.BackgroundColor3 = Color3_FromRGB(40, 40, 40)
+        TextButton_13.Text = "NONE"
+        TextButton_13.TextColor3 = Color3_Value
+        TextButton_13.Font = Enum_Font.GothamBold
+        TextButton_13.TextSize = 9
+        Instance.new("UICorner").Parent = TextButton_13
+        local Connection_18
+        Connection_18 = TextButton_13.MouseButton1Click:Connect(function()
+            TextButton_13.Text = "..."
+            local Connection_54
+            Connection_54 = UserInputService.InputBegan:connect(function(Input_33) -- args: Input_34, GameProcessedEvent_27
+                -- false, eq id 42
+                if (Input_33.UserInputType == Enum_UserInputType.Keyboard) then -- didnt run, expr id 141, has no else.
+                end
+            end)
+        end)
+        local Connection_19
+        Connection_19 = UserInputService.InputBegan:connect(function(Input_7, GameProcessedEvent_7) -- args: Input_8, GameProcessedEvent_8
+            -- false
+            -- local _ = not GameProcessedEvent_7 and (unknown_value)
+        end)
+        local Frame_29 = Instance.new("Frame")
+        Frame_29.Parent = ScrollingFrame_2
+        Frame_29.Size = UDim2_New(0, 190, 0, 36)
+        Frame_29.BackgroundColor3 = Color3_Value_3
+        Instance.new("UICorner").Parent = Frame_29
+        local TextLabel_18 = Instance.new("TextLabel")
+        TextLabel_18.Parent = Frame_29
+        TextLabel_18.Text = "Inf Jump"
+        TextLabel_18.Size = UDim2_New(1, 0, 1, 0)
+        TextLabel_18.TextColor3 = Color3_Value_4
+        TextLabel_18.Font = Enum_Font.GothamMedium
+        TextLabel_18.TextSize = 11
+        TextLabel_18.TextXAlignment = Enum_TextXAlignment.Center
+        TextLabel_18.BackgroundTransparency = 1
+        local TextButton_14 = Instance.new("TextButton")
+        TextButton_14.Parent = Frame_29
+        TextButton_14.Size = UDim2_New(0, 34, 0, 18)
+        TextButton_14.Position = UDim2_New(1, -42, 0.5, -9)
+        TextButton_14.BackgroundColor3 = Color3_FromRGB(50, 50, 50)
+        TextButton_14.Text = ""
+        local UICorner_35 = Instance.new("UICorner")
+        UICorner_35.Parent = TextButton_14
+        UICorner_35.CornerRadius = UDim_New(1, 0)
+        local Frame_30 = Instance.new("Frame")
+        Frame_30.Parent = TextButton_14
+        Frame_30.Size = UDim2_New(0, 14, 0, 14)
+        Frame_30.Position = UDim2_New(0, 2, 0.5, -7)
+        Frame_30.BackgroundColor3 = Color3_Value_4
+        Instance.new("UICorner").Parent = Frame_30
+        local Connection_20
+        Connection_20 = TextButton_14.MouseButton1Click:Connect(function()
+            local UDim2_Value_143 = UDim2_New(1, -16, 0.5, -7)
+            if UDim2_Value_143 then -- ran, expr id 21, has no else.
+                Frame_30:TweenPosition(UDim2_Value_143, "Out", "Back", 0.2)
+                if Color3_Value then -- ran, expr id 22, has no else.
+                    TextButton_14.BackgroundColor3 = Color3_Value
+                end
+            end
+        end)
+        local TextButton_15 = Instance.new("TextButton")
+        TextButton_15.Parent = Frame_29
+        TextButton_15.Size = UDim2_New(0, 32, 0, 20)
+        TextButton_15.Position = UDim2_New(0, 6, 0.5, -10)
+        TextButton_15.BackgroundColor3 = Color3_FromRGB(40, 40, 40)
+        TextButton_15.Text = "NONE"
+        TextButton_15.TextColor3 = Color3_Value
+        TextButton_15.Font = Enum_Font.GothamBold
+        TextButton_15.TextSize = 9
+        Instance.new("UICorner").Parent = TextButton_15
+        local Connection_21
+        Connection_21 = TextButton_15.MouseButton1Click:Connect(function()
+            TextButton_15.Text = "..."
+            local Connection_55
+            Connection_55 = UserInputService.InputBegan:connect(function(Input_35) -- args: Input_36, GameProcessedEvent_28
+                -- false, eq id 43
+                if (Input_35.UserInputType == Enum_UserInputType.Keyboard) then -- didnt run, expr id 142, has no else.
+                end
+            end)
+        end)
+        local Connection_22
+        Connection_22 = UserInputService.InputBegan:connect(function(Input_9, GameProcessedEvent_9) -- args: Input_10, GameProcessedEvent_10
+            -- false
+            -- local _ = not GameProcessedEvent_9 and (unknown_value)
+        end)
+        local Frame_31 = Instance.new("Frame")
+        Frame_31.Parent = ScrollingFrame_2
+        Frame_31.Size = UDim2_New(0, 190, 0, 36)
+        Frame_31.BackgroundColor3 = Color3_Value_3
+        Instance.new("UICorner").Parent = Frame_31
+        local TextLabel_19 = Instance.new("TextLabel")
+        TextLabel_19.Parent = Frame_31
+        TextLabel_19.Text = "Speed While Stealing"
+        TextLabel_19.Size = UDim2_New(1, 0, 1, 0)
+        TextLabel_19.TextColor3 = Color3_Value_4
+        TextLabel_19.Font = Enum_Font.GothamMedium
+        TextLabel_19.TextSize = 11
+        TextLabel_19.TextXAlignment = Enum_TextXAlignment.Center
+        TextLabel_19.BackgroundTransparency = 1
+        local TextButton_16 = Instance.new("TextButton")
+        TextButton_16.Parent = Frame_31
+        TextButton_16.Size = UDim2_New(0, 34, 0, 18)
+        TextButton_16.Position = UDim2_New(1, -42, 0.5, -9)
+        TextButton_16.BackgroundColor3 = Color3_FromRGB(50, 50, 50)
+        TextButton_16.Text = ""
+        local UICorner_39 = Instance.new("UICorner")
+        UICorner_39.Parent = TextButton_16
+        UICorner_39.CornerRadius = UDim_New(1, 0)
+        local Frame_32 = Instance.new("Frame")
+        Frame_32.Parent = TextButton_16
+        Frame_32.Size = UDim2_New(0, 14, 0, 14)
+        Frame_32.Position = UDim2_New(0, 2, 0.5, -7)
+        Frame_32.BackgroundColor3 = Color3_Value_4
+        Instance.new("UICorner").Parent = Frame_32
+        local Connection_23
+        Connection_23 = TextButton_16.MouseButton1Click:Connect(function()
+            local UDim2_Value_144 = UDim2_New(1, -16, 0.5, -7)
+            if UDim2_Value_144 then -- ran, expr id 23, has no else.
+                Frame_32:TweenPosition(UDim2_Value_144, "Out", "Back", 0.2)
+                if Color3_Value then -- ran, expr id 24, has no else.
+                    TextButton_16.BackgroundColor3 = Color3_Value
+                    local Connection_56
+                    Connection_56 = RunService.Heartbeat:connect(function() -- args: DeltaTime_12
+                        local Character_25 = LocalPlayer.Character
+                        local _ = not Character_25
+                        -- false
+                        if Character_25 then -- ran, expr id 143, has an else.
+                            local HumanoidRootPart_9 = Character_25:FindFirstChild("HumanoidRootPart")
+                            local Humanoid_10 = Character_25:FindFirstChild("Humanoid")
+                            -- false
+                            -- false
+                            -- true
+                            if not (not HumanoidRootPart_9 or not Humanoid_10); -- false then -- ran, expr id 144, has an else.
+                                -- true
+                                if not (Humanoid_10.MoveDirection.Magnitude > 0.1); -- nil then -- ran, expr id 145, has an else.
+                                    HumanoidRootPart_9.AssemblyLinearVelocity = Vector3_New(0, HumanoidRootPart_9.AssemblyLinearVelocity.Y, 0)
+                                end
+                            end
+                        end
+                    end)
+                end
+            end
+        end)
+        local TextButton_17 = Instance.new("TextButton")
+        TextButton_17.Parent = Frame_31
+        TextButton_17.Size = UDim2_New(0, 32, 0, 20)
+        TextButton_17.Position = UDim2_New(0, 6, 0.5, -10)
+        TextButton_17.BackgroundColor3 = Color3_FromRGB(40, 40, 40)
+        TextButton_17.Text = "NONE"
+        TextButton_17.TextColor3 = Color3_Value
+        TextButton_17.Font = Enum_Font.GothamBold
+        TextButton_17.TextSize = 9
+        Instance.new("UICorner").Parent = TextButton_17
+        local Connection_24
+        Connection_24 = TextButton_17.MouseButton1Click:Connect(function()
+            TextButton_17.Text = "..."
+            local Connection_57
+            Connection_57 = UserInputService.InputBegan:connect(function(Input_37) -- args: Input_38, GameProcessedEvent_29
+                -- false, eq id 44
+                if (Input_37.UserInputType == Enum_UserInputType.Keyboard) then -- didnt run, expr id 146, has no else.
+                end
+            end)
+        end)
+        local Connection_25
+        Connection_25 = UserInputService.InputBegan:connect(function(Input_11, GameProcessedEvent_11) -- args: Input_12, GameProcessedEvent_12
+            -- false
+            -- local _ = not GameProcessedEvent_11 and (unknown_value)
+        end)
+        local Frame_33 = Instance.new("Frame")
+        Frame_33.Parent = ScrollingFrame_2
+        Frame_33.Size = UDim2_New(0, 190, 0, 50)
+        Frame_33.BackgroundTransparency = 1
+        local TextLabel_20 = Instance.new("TextLabel")
+        TextLabel_20.Parent = Frame_33
+        TextLabel_20.Text = "Steal Speed"
+        TextLabel_20.Size = UDim2_New(1, 0, 0, 20)
+        TextLabel_20.TextColor3 = Color3_Value_4
+        TextLabel_20.Font = Enum_Font.Gotham
+        TextLabel_20.TextSize = 11
+        TextLabel_20.TextXAlignment = Enum_TextXAlignment.Center
+        TextLabel_20.BackgroundTransparency = 1
+        local TextLabel_21 = Instance.new("TextLabel")
+        TextLabel_21.Parent = Frame_33
+        TextLabel_21.Text = "1"
+        TextLabel_21.Size = UDim2_New(0, 30, 0, 20)
+        TextLabel_21.Position = UDim2_New(1, -35, 0, 0)
+        TextLabel_21.TextColor3 = Color3_Value
+        TextLabel_21.Font = Enum_Font.GothamBold
+        TextLabel_21.TextSize = 10
+        TextLabel_21.BackgroundTransparency = 1
+        local Frame_34 = Instance.new("Frame")
+        Frame_34.Parent = Frame_33
+        Frame_34.Size = UDim2_New(1, -10, 0, 6)
+        Frame_34.Position = UDim2_New(0, 5, 0, 32)
+        Frame_34.BackgroundColor3 = Color3_Value_3
+        Instance.new("UICorner").Parent = Frame_34
+        local Frame_35 = Instance.new("Frame")
+        Frame_35.Parent = Frame_34
+        Frame_35.Size = UDim2_New(0, 0, 1, 0)
+        Frame_35.BackgroundColor3 = Color3_Value
+        Instance.new("UICorner").Parent = Frame_35
+        local Frame_36 = Instance.new("Frame")
+        Frame_36.Parent = Frame_35
+        Frame_36.Size = UDim2_New(0, 12, 0, 12)
+        Frame_36.Position = UDim2_New(1, -6, 0.5, -6)
+        Frame_36.BackgroundColor3 = Color3_Value_4
+        Instance.new("UICorner").Parent = Frame_36
+        local TextButton_18 = Instance.new("TextButton")
+        TextButton_18.Parent = Frame_34
+        TextButton_18.Size = UDim2_New(1, 0, 1, 0)
+        TextButton_18.BackgroundTransparency = 1
+        TextButton_18.Text = ""
+        local Connection_26
+        Connection_26 = TextButton_18.MouseButton1Down:Connect(function() -- args: X_4, Y_4
+            local Connection_58
+            Connection_58 = RunService.RenderStepped:connect(function() -- args: DeltaTime_13
+                local var104 = math.clamp(UserInputService:GetMouseLocation().X - 1920 / 1920, 0, 1)
+                Frame_35.Size = UDim2_New(var104, 0, 1, 0)
+                TextLabel_21.Text = tostring(math.floor(1 + 30 * var104))
+            end)
+            local Connection_59
+            Connection_59 = UserInputService.InputEnded:connect(function(Input_39) -- args: Input_40, GameProcessedEvent_30
+                local var110 = (Input_39.UserInputType == Enum_UserInputType.MouseButton1)
+                -- false, eq id 45
+                -- true
+                if not var110 then -- ran, expr id 147, has an else.
+                end
+            end)
+        end)
+        local Frame_37 = Instance.new("Frame")
+        Frame_37.Parent = ScrollingFrame_2
+        Frame_37.Size = UDim2_New(0, 190, 0, 36)
+        Frame_37.BackgroundColor3 = Color3_Value_3
+        Instance.new("UICorner").Parent = Frame_37
+        local TextLabel_22 = Instance.new("TextLabel")
+        TextLabel_22.Parent = Frame_37
+        TextLabel_22.Text = "Unwalk"
+        TextLabel_22.Size = UDim2_New(1, 0, 1, 0)
+        TextLabel_22.TextColor3 = Color3_Value_4
+        TextLabel_22.Font = Enum_Font.GothamMedium
+        TextLabel_22.TextSize = 11
+        TextLabel_22.TextXAlignment = Enum_TextXAlignment.Center
+        TextLabel_22.BackgroundTransparency = 1
+        local TextButton_19 = Instance.new("TextButton")
+        TextButton_19.Parent = Frame_37
+        TextButton_19.Size = UDim2_New(0, 34, 0, 18)
+        TextButton_19.Position = UDim2_New(1, -42, 0.5, -9)
+        TextButton_19.BackgroundColor3 = Color3_FromRGB(50, 50, 50)
+        TextButton_19.Text = ""
+        local UICorner_46 = Instance.new("UICorner")
+        UICorner_46.Parent = TextButton_19
+        UICorner_46.CornerRadius = UDim_New(1, 0)
+        local Frame_38 = Instance.new("Frame")
+        Frame_38.Parent = TextButton_19
+        Frame_38.Size = UDim2_New(0, 14, 0, 14)
+        Frame_38.Position = UDim2_New(0, 2, 0.5, -7)
+        Frame_38.BackgroundColor3 = Color3_Value_4
+        Instance.new("UICorner").Parent = Frame_38
+        local Connection_27
+        Connection_27 = TextButton_19.MouseButton1Click:Connect(function()
+            local UDim2_Value_145 = UDim2_New(1, -16, 0.5, -7)
+            if UDim2_Value_145 then -- ran, expr id 25, has no else.
+                Frame_38:TweenPosition(UDim2_Value_145, "Out", "Back", 0.2)
+                if Color3_Value then -- ran, expr id 26, has no else.
+                    TextButton_19.BackgroundColor3 = Color3_Value
+                    local Character_3 = LocalPlayer.Character
+                    if Character_3 then -- ran, expr id 27, has no else.
+                        local Animate = Character_3:WaitForChild("Animate")
+                        -- false
+                        if not Animate:FindFirstChild("run") then -- didnt run, expr id 28, has an else.
+                        else
+                            local Run_2 = Animate.run
+                            for i_2, v_2 in pairs(Run_2:GetChildren()) do
+                                -- false, eq id 3
+                                if (i_2 == nil) then -- didnt run, expr id 29, has an else.
+                                else
+                                    local Animation = v_2:IsA("Animation")
+                                    if Animation then -- ran, expr id 30, has no else.
+                                        v_2.AnimationId = "rbxassetid://0"
+                                    end
+                                end
+                            end
+                            -- false
+                            if not Animate:FindFirstChild("walk") then -- didnt run, expr id 31, has an else.
+                            else
+                                local Walk_2 = Animate.walk
+                                for i_3, v_3 in pairs(Walk_2:GetChildren()) do
+                                    -- false, eq id 4
+                                    if (i_3 == nil) then -- didnt run, expr id 32, has an else.
+                                    else
+                                    end
+                                    if v_3:IsA("Animation") then -- ran, expr id 33, has no else.
+                                        v_3.AnimationId = "rbxassetid://0"
+                                    end
+                                end
+                            end
+                            -- false
+                            if not Animate:FindFirstChild("jump") then -- didnt run, expr id 34, has an else.
+                            else
+                                local Jump_2 = Animate.jump
+                                for i_4, v_4 in pairs(Jump_2:GetChildren()) do
+                                    -- false, eq id 5
+                                    if (i_4 == nil) then -- didnt run, expr id 35, has an else.
+                                    else
+                                    end
+                                    if v_4:IsA("Animation") then -- ran, expr id 36, has no else.
+                                        v_4.AnimationId = "rbxassetid://0"
+                                    end
+                                end
+                            end
+                            -- false
+                            if not Animate:FindFirstChild("idle") then -- didnt run, expr id 37, has an else.
+                            else
+                                local Idle_2 = Animate.idle
+                                for i_5, v_5 in pairs(Idle_2:GetChildren()) do
+                                    -- false, eq id 6
+                                    if (i_5 == nil) then -- didnt run, expr id 38, has an else.
+                                    else
+                                    end
+                                    if v_5:IsA("Animation") then -- ran, expr id 39, has no else.
+                                        v_5.AnimationId = "rbxassetid://0"
+                                    end
+                                end
+                            end
+                            -- false
+                            if not Animate:FindFirstChild("fall") then -- didnt run, expr id 40, has an else.
+                            else
+                                local Fall_2 = Animate.fall
+                                for i_6, v_6 in pairs(Fall_2:GetChildren()) do
+                                    -- false, eq id 7
+                                    if (i_6 == nil) then -- didnt run, expr id 41, has an else.
+                                    else
+                                    end
+                                    if v_6:IsA("Animation") then -- ran, expr id 42, has no else.
+                                        v_6.AnimationId = "rbxassetid://0"
+                                    end
+                                end
+                            end
+                            -- false
+                            if not Animate:FindFirstChild("climb") then -- didnt run, expr id 43, has an else.
+                            else
+                                local Climb_2 = Animate.climb
+                                for i_7, v_7 in pairs(Climb_2:GetChildren()) do
+                                    -- false, eq id 8
+                                    if (i_7 == nil) then -- didnt run, expr id 44, has an else.
+                                    else
+                                    end
+                                    if v_7:IsA("Animation") then -- ran, expr id 45, has no else.
+                                        v_7.AnimationId = "rbxassetid://0"
+                                    end
+                                end
+                            end
+                            -- false
+                            if not Animate:FindFirstChild("swim") then -- didnt run, expr id 46, has an else.
+                            else
+                                local Swim_2 = Animate.swim
+                                for i_8, v_8 in pairs(Swim_2:GetChildren()) do
+                                    -- false, eq id 9
+                                    if (i_8 == nil) then -- didnt run, expr id 47, has an else.
+                                    else
+                                    end
+                                    if v_8:IsA("Animation") then -- ran, expr id 48, has no else.
+                                        v_8.AnimationId = "rbxassetid://0"
+                                    end
+                                end
+                            end
+                            -- false
+                            if not Animate:FindFirstChild("sit") then -- didnt run, expr id 49, has an else.
+                            else
+                                local Sit_2 = Animate.sit
+                                for i_9, v_9 in pairs(Sit_2:GetChildren()) do
+                                    -- false, eq id 10
+                                    if (i_9 == nil) then -- didnt run, expr id 50, has an else.
+                                    else
+                                    end
+                                    if v_9:IsA("Animation") then -- ran, expr id 51, has no else.
+                                        v_9.AnimationId = "rbxassetid://0"
+                                    end
+                                end
+                                local Enum_HumanoidStateType = Enum.HumanoidStateType
+                                Character_3.Humanoid.ChangeState(Character_3.Humanoid, Enum_HumanoidStateType.Land)
+                            end
+                        end
+                    end
+                end
+            end
+        end)
+        local Frame_39 = Instance.new("Frame")
+        Frame_39.Parent = ScrollingFrame_2
+        Frame_39.Size = UDim2_New(0, 190, 0, 36)
+        Frame_39.BackgroundColor3 = Color3_Value_3
+        Instance.new("UICorner").Parent = Frame_39
+        local TextLabel_23 = Instance.new("TextLabel")
+        TextLabel_23.Parent = Frame_39
+        TextLabel_23.Text = "Player ESP"
+        TextLabel_23.Size = UDim2_New(1, 0, 1, 0)
+        TextLabel_23.TextColor3 = Color3_Value_4
+        TextLabel_23.Font = Enum_Font.GothamMedium
+        TextLabel_23.TextSize = 11
+        TextLabel_23.TextXAlignment = Enum_TextXAlignment.Center
+        TextLabel_23.BackgroundTransparency = 1
+        local TextButton_20 = Instance.new("TextButton")
+        TextButton_20.Parent = Frame_39
+        TextButton_20.Size = UDim2_New(0, 34, 0, 18)
+        TextButton_20.Position = UDim2_New(1, -42, 0.5, -9)
+        TextButton_20.BackgroundColor3 = Color3_FromRGB(50, 50, 50)
+        TextButton_20.Text = ""
+        local UICorner_49 = Instance.new("UICorner")
+        UICorner_49.Parent = TextButton_20
+        UICorner_49.CornerRadius = UDim_New(1, 0)
+        local Frame_40 = Instance.new("Frame")
+        Frame_40.Parent = TextButton_20
+        Frame_40.Size = UDim2_New(0, 14, 0, 14)
+        Frame_40.Position = UDim2_New(0, 2, 0.5, -7)
+        Frame_40.BackgroundColor3 = Color3_Value_4
+        Instance.new("UICorner").Parent = Frame_40
+        local Connection_28
+        Connection_28 = TextButton_20.MouseButton1Click:Connect(function()
+            local UDim2_Value_146 = UDim2_New(1, -16, 0.5, -7)
+            if UDim2_Value_146 then -- ran, expr id 52, has no else.
+                Frame_40:TweenPosition(UDim2_Value_146, "Out", "Back", 0.2)
+                if Color3_Value then -- ran, expr id 53, has no else.
+                    TextButton_20.BackgroundColor3 = Color3_Value
+                    local Connection_60
+                    Connection_60 = RunService.RenderStepped:connect(function() -- args: DeltaTime_14
+                        for i_24, v_24 in pairs(Players:GetPlayers()) do
+                            -- false, eq id 46
+                            if (i_24 == nil) then -- didnt run, expr id 148, has an else.
+                            else
+                                -- false, eq id 47
+                                if (v_24 == LocalPlayer) then -- didnt run, expr id 149, has no else.
+                                end
+                                local Character_26 = v_24.Character
+                                -- false
+                                if not Character_26 then -- didnt run, expr id 150, has no else.
+                                end
+                                -- false
+                                if not Character_26:FindFirstChild("HumanoidRootPart") then -- didnt run, expr id 151, has no else.
+                                end
+                                local _ = (v_24 == LocalPlayer)
+                                -- false, eq id 48
+                                local Character_27 = v_24.Character
+                                -- false
+                                if not Character_27 then -- didnt run, expr id 152, has no else.
+                                end
+                                local HumanoidRootPart_11 = Character_27:FindFirstChild("HumanoidRootPart")
+                                -- false
+                                if not HumanoidRootPart_11 then -- didnt run, expr id 153, has no else.
+                                end
+                                local Name_21______BOX__ = Instance.new("BoxHandleAdornment")
+                                Name_21______BOX__.Name = v_24.Name .. "_BOX"
+                                Name_21______BOX__.Adornee = HumanoidRootPart_11
+                                Name_21______BOX__.AlwaysOnTop = true
+                                Name_21______BOX__.ZIndex = 5
+                                Name_21______BOX__.Size = Vector3_New(4, 6, 4)
+                                -- false
+                                if not v_24.Team then -- didnt run, expr id 154, has no else.
+                                end
+                                local Color_2 = v_24.TeamColor.Color
+                                if Color_2 then -- ran, expr id 155, has no else.
+                                    Name_21______BOX__.Color3 = Color_2
+                                    Name_21______BOX__.Transparency = 0.7
+                                    Name_21______BOX__.Parent = HOOK_ESP
+                                    local Name_22______NAME__ = Instance.new("BillboardGui")
+                                    Name_22______NAME__.Name = v_24.Name .. "_NAME"
+                                    Name_22______NAME__.Adornee = HumanoidRootPart_11
+                                    Name_22______NAME__.Size = UDim2_New(0, 200, 0, 50)
+                                    Name_22______NAME__.StudsOffset = Vector3_New(0, 3.5, 0)
+                                    Name_22______NAME__.AlwaysOnTop = true
+                                    Name_22______NAME__.MaxDistance = 1000
+                                    Name_22______NAME__.Parent = HOOK_ESP
+                                    local NameLabel = Instance.new("TextLabel")
+                                    NameLabel.Name = "NameLabel"
+                                    NameLabel.Size = UDim2_New(1, 0, 0.5, 0)
+                                    NameLabel.Position = UDim2_New(0, 0, 0, 0)
+                                    NameLabel.BackgroundTransparency = 1
+                                    NameLabel.Text = v_24.Name
+                                    NameLabel.TextColor3 = Color3_FromRGB(255, 255, 255)
+                                    NameLabel.TextStrokeColor3 = Color3_FromRGB(0, 0, 0)
+                                    NameLabel.TextStrokeTransparency = 0
+                                    NameLabel.TextSize = 14
+                                    NameLabel.Font = Enum_Font.GothamBold
+                                    NameLabel.Parent = Name_22______NAME__
+                                    local DistanceLabel = Instance.new("TextLabel")
+                                    DistanceLabel.Name = "DistanceLabel"
+                                    DistanceLabel.Size = UDim2_New(1, 0, 0.5, 0)
+                                    DistanceLabel.Position = UDim2_New(0, 0, 0.5, 0)
+                                    DistanceLabel.BackgroundTransparency = 1
+                                    DistanceLabel.Text = "0 studs"
+                                    DistanceLabel.TextColor3 = Color3_FromRGB(255, 255, 255)
+                                    DistanceLabel.TextStrokeColor3 = Color3_FromRGB(0, 0, 0)
+                                    DistanceLabel.TextStrokeTransparency = 0
+                                    DistanceLabel.TextSize = 12
+                                    DistanceLabel.Font = Enum_Font.Gotham
+                                    DistanceLabel.Parent = Name_22______NAME__
+                                    local Name_24 = v_24.Name
+                                end
+                            end
+                            -- false, eq id 49
+                            if (Name_8 == nil) then -- didnt run, expr id 156, has an else.
+                            else
+                                local FindFirstChild_23 = Players:FindFirstChild(Name_8)
+                                local _ = not FindFirstChild_23
+                                -- false
+                                if FindFirstChild_23 then -- ran, expr id 157, has an else.
+                                    -- false, eq id 50
+                                    if (Name_24 == nil) then -- didnt run, expr id 158, has an else.
+                                    else
+                                        local FindFirstChild_24 = Players:FindFirstChild(Name_24)
+                                        local _ = not FindFirstChild_24
+                                        -- false
+                                        if FindFirstChild_24 then -- ran, expr id 159, has an else.
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                    end)
+                    local Connection_61
+                    Connection_61 = Players.PlayerAdded:Connect(function(Player) -- args: Player_2
+                        local _ = (Player == LocalPlayer)
+                        -- false, eq id 51
+                        local Character_28 = Player.Character
+                        -- false
+                        if not Character_28 then -- didnt run, expr id 160, has no else.
+                        end
+                        local HumanoidRootPart_12 = Character_28:FindFirstChild("HumanoidRootPart")
+                        -- false
+                        if not HumanoidRootPart_12 then -- didnt run, expr id 161, has no else.
+                        end
+                        local Name_28______BOX__ = Instance.new("BoxHandleAdornment")
+                        Name_28______BOX__.Name = Player.Name .. "_BOX"
+                        Name_28______BOX__.Adornee = HumanoidRootPart_12
+                        Name_28______BOX__.AlwaysOnTop = true
+                        Name_28______BOX__.ZIndex = 5
+                        Name_28______BOX__.Size = Vector3_New(4, 6, 4)
+                        -- false
+                        if not Player.Team then -- didnt run, expr id 162, has no else.
+                        end
+                        local Color_3 = Player.TeamColor.Color
+                        if Color_3 then -- ran, expr id 163, has no else.
+                            Name_28______BOX__.Color3 = Color_3
+                            Name_28______BOX__.Transparency = 0.7
+                            Name_28______BOX__.Parent = HOOK_ESP
+                            local Name_29______NAME__ = Instance.new("BillboardGui")
+                            Name_29______NAME__.Name = Player.Name .. "_NAME"
+                            Name_29______NAME__.Adornee = HumanoidRootPart_12
+                            Name_29______NAME__.Size = UDim2_New(0, 200, 0, 50)
+                            Name_29______NAME__.StudsOffset = Vector3_New(0, 3.5, 0)
+                            Name_29______NAME__.AlwaysOnTop = true
+                            Name_29______NAME__.MaxDistance = 1000
+                            Name_29______NAME__.Parent = HOOK_ESP
+                            local NameLabel = Instance.new("TextLabel")
+                            NameLabel.Name = "NameLabel"
+                            NameLabel.Size = UDim2_New(1, 0, 0.5, 0)
+                            NameLabel.Position = UDim2_New(0, 0, 0, 0)
+                            NameLabel.BackgroundTransparency = 1
+                            NameLabel.Text = Player.Name
+                            NameLabel.TextColor3 = Color3_FromRGB(255, 255, 255)
+                            NameLabel.TextStrokeColor3 = Color3_FromRGB(0, 0, 0)
+                            NameLabel.TextStrokeTransparency = 0
+                            NameLabel.TextSize = 14
+                            NameLabel.Font = Enum_Font.GothamBold
+                            NameLabel.Parent = Name_29______NAME__
+                            local DistanceLabel = Instance.new("TextLabel")
+                            DistanceLabel.Name = "DistanceLabel"
+                            DistanceLabel.Size = UDim2_New(1, 0, 0.5, 0)
+                            DistanceLabel.Position = UDim2_New(0, 0, 0.5, 0)
+                            DistanceLabel.BackgroundTransparency = 1
+                            DistanceLabel.Text = "0 studs"
+                            DistanceLabel.TextColor3 = Color3_FromRGB(255, 255, 255)
+                            DistanceLabel.TextStrokeColor3 = Color3_FromRGB(0, 0, 0)
+                            DistanceLabel.TextStrokeTransparency = 0
+                            DistanceLabel.TextSize = 12
+                            DistanceLabel.Font = Enum_Font.Gotham
+                            DistanceLabel.Parent = Name_29______NAME__
+                        end
+                    end)
+                    local Connection_62
+                    Connection_62 = Players.PlayerRemoving:Connect(function(Player_3) -- args: Player_4
+                    end)
+                    for i_10, v_10 in pairs(Players:GetPlayers()) do
+                        -- false, eq id 11
+                        if (i_10 == nil) then -- didnt run, expr id 54, has an else.
+                        else
+                            -- true, eq id 12
+                            if (v_10 ~= LocalPlayer) then -- ran, expr id 55, has no else.
+                                local _ = (v_10 == LocalPlayer)
+                                -- false, eq id 13
+                                local Character_4 = v_10.Character
+                                -- false
+                                if not Character_4 then -- didnt run, expr id 56, has no else.
+                                end
+                                local HumanoidRootPart = Character_4:FindFirstChild("HumanoidRootPart")
+                                -- false
+                                if not HumanoidRootPart then -- didnt run, expr id 57, has no else.
+                                end
+                                local Name_5______BOX__ = Instance.new("BoxHandleAdornment")
+                                Name_5______BOX__.Name = v_10.Name .. "_BOX"
+                                Name_5______BOX__.Adornee = HumanoidRootPart
+                                Name_5______BOX__.AlwaysOnTop = true
+                                Name_5______BOX__.ZIndex = 5
+                                Name_5______BOX__.Size = Vector3_New(4, 6, 4)
+                                -- false
+                                if not v_10.Team then -- didnt run, expr id 58, has no else.
+                                end
+                                local Color = v_10.TeamColor.Color
+                                if Color then -- ran, expr id 59, has no else.
+                                    Name_5______BOX__.Color3 = Color
+                                    Name_5______BOX__.Transparency = 0.7
+                                    Name_5______BOX__.Parent = HOOK_ESP
+                                    local Name_6______NAME__ = Instance.new("BillboardGui")
+                                    Name_6______NAME__.Name = v_10.Name .. "_NAME"
+                                    Name_6______NAME__.Adornee = HumanoidRootPart
+                                    Name_6______NAME__.Size = UDim2_New(0, 200, 0, 50)
+                                    Name_6______NAME__.StudsOffset = Vector3_New(0, 3.5, 0)
+                                    Name_6______NAME__.AlwaysOnTop = true
+                                    Name_6______NAME__.MaxDistance = 1000
+                                    Name_6______NAME__.Parent = HOOK_ESP
+                                    local NameLabel = Instance.new("TextLabel")
+                                    NameLabel.Name = "NameLabel"
+                                    NameLabel.Size = UDim2_New(1, 0, 0.5, 0)
+                                    NameLabel.Position = UDim2_New(0, 0, 0, 0)
+                                    NameLabel.BackgroundTransparency = 1
+                                    NameLabel.Text = v_10.Name
+                                    NameLabel.TextColor3 = Color3_FromRGB(255, 255, 255)
+                                    NameLabel.TextStrokeColor3 = Color3_FromRGB(0, 0, 0)
+                                    NameLabel.TextStrokeTransparency = 0
+                                    NameLabel.TextSize = 14
+                                    NameLabel.Font = Enum_Font.GothamBold
+                                    NameLabel.Parent = Name_6______NAME__
+                                    local DistanceLabel = Instance.new("TextLabel")
+                                    DistanceLabel.Name = "DistanceLabel"
+                                    DistanceLabel.Size = UDim2_New(1, 0, 0.5, 0)
+                                    DistanceLabel.Position = UDim2_New(0, 0, 0.5, 0)
+                                    DistanceLabel.BackgroundTransparency = 1
+                                    DistanceLabel.Text = "0 studs"
+                                    DistanceLabel.TextColor3 = Color3_FromRGB(255, 255, 255)
+                                    DistanceLabel.TextStrokeColor3 = Color3_FromRGB(0, 0, 0)
+                                    DistanceLabel.TextStrokeTransparency = 0
+                                    DistanceLabel.TextSize = 12
+                                    DistanceLabel.Font = Enum_Font.Gotham
+                                    DistanceLabel.Parent = Name_6______NAME__
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end)
+        local TextButton_21 = Instance.new("TextButton")
+        TextButton_21.Parent = Frame_2
+        TextButton_21.Size = UDim2_New(0, 24, 0, 24)
+        TextButton_21.Position = UDim2_New(1, -34, 0, 28)
+        TextButton_21.Text = "X"
+        TextButton_21.BackgroundColor3 = Color3_FromRGB(255, 50, 50)
+        TextButton_21.TextColor3 = Color3_Value_4
+        TextButton_21.Font = Enum_Font.GothamBold
+        Instance.new("UICorner").Parent = TextButton_21
+        local Connection_29
+        Connection_29 = TextButton_21.MouseButton1Click:Connect(function()
+            HookHub:Destroy()
+        end)
+        local Connection_30
+        Connection_30 = UserInputService.InputBegan:connect(function(Input_13, GameProcessedEvent_13) -- args: Input_14, GameProcessedEvent_14
+            -- false
+            if not GameProcessedEvent_13 then -- didnt run, expr id 60, has an else.
+            else
+            end
+        end)
+        local Connection_31
+        Connection_31 = UserInputService.InputBegan:connect(function(Input_15, GameProcessedEvent_15) -- args: Input_16, GameProcessedEvent_16
+            -- false
+            if not GameProcessedEvent_15 then -- didnt run, expr id 61, has an else.
+            else
+            end
+        end)
+        local Connection_32
+        Connection_32 = RunService.Heartbeat:Connect(function() -- args: DeltaTime
+            -- false
+            if not LocalPlayer.Character then -- didnt run, expr id 62, has no else.
+            end
+            local FindFirstChild_10 = LocalPlayer.Character.FindFirstChild(LocalPlayer.Character, "HumanoidRootPart")
+            -- false
+            if not FindFirstChild_10 then -- didnt run, expr id 63, has no else.
+            end
+            local _ = (FindFirstChild_10.Velocity.Y < -80); -- nil
+        end)
+        local Connection_33
+        Connection_33 = UserInputService.JumpRequest:Connect(function()
+            local Character_8 = LocalPlayer.Character
+            -- false
+            if not Character_8 then -- didnt run, expr id 64, has no else.
+            end
+            local HumanoidRootPart_2 = Character_8:FindFirstChild("HumanoidRootPart")
+            -- false
+            if not HumanoidRootPart_2 then -- didnt run, expr id 65, has an else.
+            else
+                HumanoidRootPart_2.Velocity = Vector3_New(HumanoidRootPart_2.Velocity.X, 50, HumanoidRootPart_2.Velocity.Z)
+            end
+        end)
+        -- false
+        if not game:IsLoaded() then -- didnt run, expr id 3, has no else.
+        end
+        local Character = LocalPlayer.Character
+        local _ = not Character
+        -- false
+        if Character then -- ran, expr id 4, has an else.
+            local _ = task.spawn(function()
+                local Connection_63;
+                Connection_63 = RunService.Heartbeat:connect(function() -- args: DeltaTime_15;
+                    local Plots = workspace:FindFirstChild("Plots");
+                    local Not_Plots = not Plots;
+                    -- false
+                    if Plots then -- ran, expr id 164, has an else.
+                        local Children_19 = Plots:GetChildren();
+                        for i_25, v_25 in ipairs(Children_19) do
+                            local I_25_Is_Nil = (i_25 == nil);
+                            -- false, eq id 52
+                            if I_25_Is_Nil then -- didnt run, expr id 165, has an else.
+                            else
+                                local FindFirstChild_26 = v_25.FindFirstChild;
+                                local AnimalPodiums = v_25:FindFirstChild("AnimalPodiums");
+                                local Not_AnimalPodiums = not AnimalPodiums;
+                                -- false
+                                if Not_AnimalPodiums then -- didnt run, expr id 166, has an else.
+                                else
+                                    local GetChildren_17 = AnimalPodiums.GetChildren;
+                                    local Children_20 = AnimalPodiums:GetChildren();
+                                    for i_26, v_26 in ipairs(Children_20) do
+                                        local I_26_Is_Nil = (i_26 == nil);
+                                        -- false, eq id 53
+                                        if I_26_Is_Nil then -- didnt run, expr id 167, has an else.
+                                        else
+                                            local GetDescendants = v_26.GetDescendants;
+                                            local Descendants_3 = v_26:GetDescendants();
+                                            for i_27, v_27 in ipairs(Descendants_3) do
+                                                local I_27_Is_Nil = (i_27 == nil);
+                                                -- false, eq id 54
+                                                if I_27_Is_Nil then -- didnt run, expr id 168, has an else.
+                                                else
+                                                local IsA_19 = v_27.IsA;
+                                                local BasePart = v_27:IsA("BasePart");
+                                                local Name_35 = v_27.Name;
+                                                local Name_35_isnt_string = (Name_35 ~= "Base");
+                                                -- true, eq id 55
+                                                local var120 = (BasePart and Name_35_isnt_string); -- true
+                                                local Name_36 = v_27.Name;
+                                                local Name_36_isnt_string = (Name_36 ~= "Spawn");
+                                                -- true, eq id 56
+                                                local var121 = (var120 and Name_36_isnt_string); -- true
+                                                if var121 then -- ran, expr id 169, has no else.
+                                                local Name_37 = v_25.Name;
+                                                local Name_38 = v_26.Name;
+                                                local Name_39 = v_25.Name;
+                                                local Name_40 = v_26.Name;
+                                                local var122 = "_" .. Name_40;
+                                                local var123 = Name_39 .. var122;
+                                                end
+                                                end
+                                            end
+                                        end
+                                        local Waited_For_3 = task.wait(1);
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end);
+            end)
+            local Connection_34
+            Connection_34 = RunService.Heartbeat:connect(function() -- args: DeltaTime_2
+                local _ = task.spawn(function()
+                    local Connection_69;
+                    Connection_69 = RunService.Heartbeat:connect(function() -- args: DeltaTime_21;
+                        local Character_40 = LocalPlayer.Character;
+                        local Not_Character_40 = not Character_40;
+                        -- false
+                        if Not_Character_40 then -- didnt run, expr id 199, has no else.
+                        end
+                        local HumanoidRootPart_19 = Character_40:FindFirstChild("HumanoidRootPart");
+                        if HumanoidRootPart_19 then -- ran, expr id 200, has no else.
+                            if HumanoidRootPart_19 then -- ran, expr id 201, has no else.
+                                local Not_HumanoidRootPart_19 = not HumanoidRootPart_19;
+                                -- false
+                                if HumanoidRootPart_19 then -- ran, expr id 202, has an else.
+                                    local Position_9 = HumanoidRootPart_19.Position;
+                                end
+                            end
+                        end
+                    end);
+                    local Connection_70;
+                    Connection_70 = RunService.Heartbeat:connect(function() -- args: DeltaTime_22;
+                        local Character_41 = LocalPlayer.Character;
+                        local Not_Character_41 = not Character_41;
+                        -- false
+                        if Not_Character_41 then -- didnt run, expr id 203, has no else.
+                        end
+                        local HumanoidRootPart_20 = Character_41:FindFirstChild("HumanoidRootPart");
+                        if HumanoidRootPart_20 then -- ran, expr id 204, has no else.
+                            if HumanoidRootPart_20 then -- ran, expr id 205, has no else.
+                                local Not_HumanoidRootPart_20 = not HumanoidRootPart_20;
+                                -- false
+                                if HumanoidRootPart_20 then -- ran, expr id 206, has an else.
+                                    local Not_Name_37 = not Name_37;
+                                    -- false
+                                    local Not_Name_38 = not Name_38;
+                                    -- false
+                                    local Plots_2 = workspace.Plots;
+                                    local Plots_3 = workspace.Plots;
+                                    local FindFirstChild_29 = Plots:FindFirstChild(Name_37);
+                                    local Not_FindFirstChild_29 = not FindFirstChild_29;
+                                    -- false
+                                    if FindFirstChild_29 then -- ran, expr id 207, has an else.
+                                        local AnimalPodiums_2 = FindFirstChild_29:FindFirstChild("AnimalPodiums");
+                                        local Not_AnimalPodiums_2 = not AnimalPodiums_2;
+                                        -- false
+                                        if AnimalPodiums_2 then -- ran, expr id 208, has an else.
+                                            local FindFirstChild_30 = AnimalPodiums_2:FindFirstChild(Name_38);
+                                            local Not_FindFirstChild_30 = not FindFirstChild_30;
+                                            -- false
+                                            if FindFirstChild_30 then -- ran, expr id 209, has an else.
+                                                local Pivot = FindFirstChild_30.GetPivot;
+                                                local Pivot_2 = FindFirstChild_30:GetPivot();
+                        error("[internal]:1532: attempt to call a Instance value.")
+                                            end
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                    end);
+                end)
+            end)
+            local Connection_35
+            Connection_35 = LocalPlayer.CharacterAdded:Connect(function() -- args: Character_9
+                task.wait(1)
+                -- false
+                if not Connection_36 then -- didnt run, expr id 66, has an else.
+                else
+                    Connection_36:Disconnect()
+                    local Connection_64
+                    Connection_64 = RunService.Heartbeat:connect(function() -- args: DeltaTime_16
+                        local Character_29 = LocalPlayer.Character
+                        -- false
+                        if not Character_29 then -- didnt run, expr id 170, has no else.
+                        end
+                        local HumanoidRootPart_13 = Character_29:FindFirstChild("HumanoidRootPart")
+                        local Humanoid_11 = Character_29:FindFirstChild("Humanoid")
+                        -- false
+                        -- false
+                        if (not HumanoidRootPart_13 or not Humanoid_11); -- false then -- didnt run, expr id 171, has no else.
+                        end
+                        if (Humanoid_11.MoveDirection.Magnitude > 0.1); -- nil then -- didnt run, expr id 172, has an else.
+                        else
+                            HumanoidRootPart_13.AssemblyLinearVelocity = Vector3_New(0, HumanoidRootPart_13.AssemblyLinearVelocity.Y, 0)
+                        end
+                    end)
+                    -- false
+                    if not Connection_56 then -- didnt run, expr id 67, has an else.
+                    else
+                        Connection_56:Disconnect()
+                        local Connection_65
+                        Connection_65 = RunService.Heartbeat:connect(function() -- args: DeltaTime_17
+                            local Character_30 = LocalPlayer.Character
+                            local _ = not Character_30
+                            -- false
+                            if Character_30 then -- ran, expr id 173, has an else.
+                                local HumanoidRootPart_14 = Character_30:FindFirstChild("HumanoidRootPart")
+                                local Humanoid_12 = Character_30:FindFirstChild("Humanoid")
+                                -- false
+                                -- false
+                                -- true
+                                if not (not HumanoidRootPart_14 or not Humanoid_12); -- false then -- ran, expr id 174, has an else.
+                                end
+                                -- true
+                                if not (Humanoid_12.MoveDirection.Magnitude > 0.1); -- nil then -- ran, expr id 175, has an else.
+                                    HumanoidRootPart_14.AssemblyLinearVelocity = Vector3_New(0, HumanoidRootPart_14.AssemblyLinearVelocity.Y, 0)
+                                end
+                            end
+                        end)
+                        if Connection_50 then -- ran, expr id 68, has no else.
+                            Connection_50:Disconnect()
+                            local Connection_66
+                            Connection_66 = RunService.Heartbeat:connect(function() -- args: DeltaTime_18
+                                local Character_31 = LocalPlayer.Character
+                                -- false
+                                if not Character_31 then -- didnt run, expr id 176, has no else.
+                                end
+                                local Humanoid_13 = Character_31:FindFirstChild("Humanoid")
+                                -- false
+                                -- false
+                                if (not Character_31:FindFirstChild("HumanoidRootPart") or not Humanoid_13); -- false then -- didnt run, expr id 177, has no else.
+                                end
+                                -- 0.435945
+                                local var131 = (tick() - var80 > 0.5); -- false
+                                if var131 then -- didnt run, expr id 178, has an else.
+                                else
+                                    Humanoid_13.AutoRotate = true
+                                end
+                            end)
+                            -- false
+                            if not Connection_45 then -- didnt run, expr id 69, has an else.
+                            else
+                                Connection_45:Disconnect()
+                                for i_11, v_11 in pairs(game:GetDescendants()) do
+                                    -- false, eq id 14
+                                    if (i_11 == nil) then -- didnt run, expr id 70, has an else.
+                                    else
+                                        -- false, eq id 15
+                                        -- local _ = (v_11.Name == "UseItem") and (unknown_value)
+                                    end
+                                end
+                                local Connection_67
+                                Connection_67 = RunService.RenderStepped:connect(function() -- args: DeltaTime_19
+                                    local Character_32 = LocalPlayer.Character
+                                    -- false
+                                    if not Character_32 then -- didnt run, expr id 179, has no else.
+                                    end
+                                    local HumanoidRootPart_16 = Character_32:FindFirstChild("HumanoidRootPart")
+                                    -- false
+                                    if not HumanoidRootPart_16 then -- didnt run, expr id 180, has no else.
+                                    end
+                                    -- false
+                                    if not LocalPlayer:FindFirstChild("Backpack") then -- didnt run, expr id 181, has no else.
+                                    end
+                                    local Bat_2 = Backpack:FindFirstChild("Bat")
+                                    if Bat_2 then -- ran, expr id 182, has no else.
+                                        local _ = not Bat_2
+                                        -- false
+                                        if Bat_2 then -- ran, expr id 183, has an else.
+                                            for i_28, v_28 in ipairs(Players:GetPlayers()) do
+                                                -- false, eq id 57
+                                                if (i_28 == nil) then -- didnt run, expr id 184, has an else.
+                                                else
+                                                -- true, eq id 58
+                                                end
+                                                if ((v_28 ~= LocalPlayer) and v_28.Character); -- Character_33 then -- ran, expr id 185, has no else.
+                                                local _call133 = v_28.Character.FindFirstChild(v_28.Character, "HumanoidRootPart")
+                                                if (_call133 and (HumanoidRootPart_16.Position - _call133.Position.Magnitude <= 4); -- nil); -- nil then -- didnt run, expr id 186, has no else.
+                                                end
+                                                end
+                                            end
+                                        end
+                                    end
+                                end)
+                                -- false
+                                if not Connection_47 then -- didnt run, expr id 71, has an else.
+                                else
+                                    Connection_47:Disconnect()
+                                    local Connection_68
+                                    Connection_68 = RunService.Heartbeat:connect(function() -- args: DeltaTime_20
+                                        local Character_36 = LocalPlayer.Character
+                                        -- false
+                                        local HumanoidRootPart_17 = Character_36:FindFirstChild("HumanoidRootPart")
+                                        -- false
+                                        -- true
+                                        if not (not Character_36 or not HumanoidRootPart_17); -- false then -- ran, expr id 187, has an else.
+                                            -- false
+                                            if not LocalPlayer:FindFirstChild("Backpack") then -- didnt run, expr id 188, has an else.
+                                            else
+                                                for i_29, v_29 in pairs(Backpack:GetChildren()) do
+                                                -- false, eq id 59
+                                                if (i_29 == nil) then -- didnt run, expr id 189, has an else.
+                                                else
+                                                local _call139 = v_29.Name.lower(v_29.Name).find(v_29.Name.lower(v_29.Name), "medusa")
+                                                -- local _ = _call139 or (unknown_value)
+                                                local var140 = (v_29:IsA("Tool") and _call139); -- _call139
+                                                if var140 then -- ran, expr id 190, has no else.
+                                                -- false
+                                                if not v_29 then -- didnt run, expr id 191, has no else.
+                                                end
+                                                game:GetService("ReplicatedStorage")
+                                                for i_30, v_30 in pairs(ReplicatedStorage:GetChildren()) do
+                                                -- false, eq id 60
+                                                if (i_30 == nil) then -- didnt run, expr id 192, has an else.
+                                                else
+                                                local RemoteEvent_2 = v_30:IsA("RemoteEvent")
+                                                -- local _ = RemoteEvent_2 or (unknown_value)
+                                                -- false, eq id 61
+                                                -- false, eq id 62
+                                                end
+                                                -- false, eq id 63
+                                                local var142 = (RemoteEvent_2 and (((v_30.Name == "UseItem") or (v_30.Name == "UseTool")); -- false or (v_30.Name == "RemoteEvent")); -- false); -- false
+                                                -- true
+                                                if not var142 then -- ran, expr id 193, has an else.
+                                                end
+                                                end
+                                                for i_31, v_31 in pairs(Players:GetPlayers()) do
+                                                -- false, eq id 64
+                                                if (i_31 == nil) then -- didnt run, expr id 194, has an else.
+                                                else
+                                                -- true, eq id 65
+                                                end
+                                                -- false
+                                                if not ((v_31 ~= LocalPlayer) and v_31.Character); -- v_31.Character then -- didnt run, expr id 195, has an else.
+                                                else
+                                                local _call144 = v_31.Character.FindFirstChild(v_31.Character, "HumanoidRootPart")
+                                                if _call144 then -- ran, expr id 196, has no else.
+                                                if (HumanoidRootPart_17.Position - _call144.Position.Magnitude <= var74); -- nil then -- didnt run, expr id 197, has no else.
+                                                end
+                                                end
+                                                end
+                                                            end
+                                                        end
+                                                    end
+                                                end
+                                            end
+                                        end
+                                    end)
+                                    local Character_10 = LocalPlayer.Character
+                                    if Character_10 then -- ran, expr id 72, has no else.
+                                        local Animate_2 = Character_10:WaitForChild("Animate")
+                                    end
+                                    -- false
+                                    if not Animate_2:FindFirstChild("run") then -- didnt run, expr id 73, has an else.
+                                    else
+                                        local Run_4 = Animate_2.run
+                                        for i_12, v_12 in pairs(Run_4:GetChildren()) do
+                                            -- false, eq id 16
+                                            if (i_12 == nil) then -- didnt run, expr id 74, has an else.
+                                            else
+                                            end
+                                            if v_12:IsA("Animation") then -- ran, expr id 75, has no else.
+                                                v_12.AnimationId = "rbxassetid://0"
+                                            end
+                                        end
+                                    end
+                                    -- false
+                                    if not Animate_2:FindFirstChild("walk") then -- didnt run, expr id 76, has an else.
+                                    else
+                                        local Walk_4 = Animate_2.walk
+                                        for i_13, v_13 in pairs(Walk_4:GetChildren()) do
+                                            -- false, eq id 17
+                                            if (i_13 == nil) then -- didnt run, expr id 77, has an else.
+                                            else
+                                            end
+                                            if v_13:IsA("Animation") then -- ran, expr id 78, has no else.
+                                                v_13.AnimationId = "rbxassetid://0"
+                                            end
+                                        end
+                                    end
+                                    -- false
+                                    if not Animate_2:FindFirstChild("jump") then -- didnt run, expr id 79, has an else.
+                                    else
+                                        local Jump_4 = Animate_2.jump
+                                        for i_14, v_14 in pairs(Jump_4:GetChildren()) do
+                                            -- false, eq id 18
+                                            if (i_14 == nil) then -- didnt run, expr id 80, has an else.
+                                            else
+                                            end
+                                            if v_14:IsA("Animation") then -- ran, expr id 81, has no else.
+                                                v_14.AnimationId = "rbxassetid://0"
+                                            end
+                                        end
+                                    end
+                                    -- false
+                                    if not Animate_2:FindFirstChild("idle") then -- didnt run, expr id 82, has an else.
+                                    else
+                                        local Idle_4 = Animate_2.idle
+                                        for i_15, v_15 in pairs(Idle_4:GetChildren()) do
+                                            -- false, eq id 19
+                                            if (i_15 == nil) then -- didnt run, expr id 83, has an else.
+                                            else
+                                            end
+                                            if v_15:IsA("Animation") then -- ran, expr id 84, has no else.
+                                                v_15.AnimationId = "rbxassetid://0"
+                                            end
+                                        end
+                                    end
+                                    -- false
+                                    if not Animate_2:FindFirstChild("fall") then -- didnt run, expr id 85, has an else.
+                                    else
+                                        local Fall_4 = Animate_2.fall
+                                        for i_16, v_16 in pairs(Fall_4:GetChildren()) do
+                                            -- false, eq id 20
+                                            if (i_16 == nil) then -- didnt run, expr id 86, has an else.
+                                            else
+                                            end
+                                            if v_16:IsA("Animation") then -- ran, expr id 87, has no else.
+                                                v_16.AnimationId = "rbxassetid://0"
+                                            end
+                                        end
+                                    end
+                                    -- false
+                                    if not Animate_2:FindFirstChild("climb") then -- didnt run, expr id 88, has an else.
+                                    else
+                                        local Climb_4 = Animate_2.climb
+                                        for i_17, v_17 in pairs(Climb_4:GetChildren()) do
+                                            -- false, eq id 21
+                                            if (i_17 == nil) then -- didnt run, expr id 89, has an else.
+                                            else
+                                            end
+                                            if v_17:IsA("Animation") then -- ran, expr id 90, has no else.
+                                                v_17.AnimationId = "rbxassetid://0"
+                                            end
+                                        end
+                                    end
+                                    -- false
+                                    if not Animate_2:FindFirstChild("swim") then -- didnt run, expr id 91, has an else.
+                                    else
+                                        local Swim_4 = Animate_2.swim
+                                        for i_18, v_18 in pairs(Swim_4:GetChildren()) do
+                                            -- false, eq id 22
+                                            if (i_18 == nil) then -- didnt run, expr id 92, has an else.
+                                            else
+                                            end
+                                            if v_18:IsA("Animation") then -- ran, expr id 93, has no else.
+                                                v_18.AnimationId = "rbxassetid://0"
+                                            end
+                                        end
+                                    end
+                                    -- false
+                                    if not Animate_2:FindFirstChild("sit") then -- didnt run, expr id 94, has an else.
+                                    else
+                                        local Sit_4 = Animate_2.sit
+                                        for i_19, v_19 in pairs(Sit_4:GetChildren()) do
+                                            -- false, eq id 23
+                                            if (i_19 == nil) then -- didnt run, expr id 95, has an else.
+                                            else
+                                            end
+                                            if v_19:IsA("Animation") then -- ran, expr id 96, has no else.
+                                                v_19.AnimationId = "rbxassetid://0"
+                                            end
+                                        end
+                                        Character_10.Humanoid.ChangeState(Character_10.Humanoid, Enum_HumanoidStateType.Land)
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+            end)
+            print("[HOOK HUB] Script loaded successfully!") -- [HOOK HUB] Script loaded successfully!
+        end
+    end
+end
