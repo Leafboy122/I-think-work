@@ -1,0 +1,615 @@
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local CoreGui = game:GetService("CoreGui")
+
+-- Remove key system - direct access
+print("Logged in, Welcome " .. LocalPlayer.Name)
+
+-- Global config
+getgenv().HOOK_CONFIG = {
+    JUMP_FORCE = 50,
+    FALL_CLAMP = 80,
+    SPINBOT_ENABLED = false,
+    INF_JUMP_ENABLED = false,
+    SPINBOT_SPEED = 0.5,
+    STEAL_SPEED_VAL = 1,
+    AUTO_STEAL_ENABLED = false,
+    PLAYER_ESP_ENABLED = false,
+    UNWALK_ENABLED = false,
+    MEDUSA_RANGE = 10,
+    AUTO_MEDUSA_ENABLED = false,
+    SPEED_VAL = 1,
+}
+
+-- State tracking
+local toggles = {
+    SpeedBoost = false,
+    AntiRagdoll = false,
+    HitWhileStealing = false,
+    AutoMedusa = false,
+    Spinbot = false,
+    AutoSteal = false,
+    InfJump = false,
+    SpeedWhileStealing = false,
+    Unwalk = false,
+    PlayerESP = false
+}
+
+-- Connections
+local connections = {}
+
+local Vector3_New = Vector3.new
+local Color3_FromRGB = Color3.fromRGB
+local UDim2_New = UDim2.new
+local UDim_New = UDim.new
+
+-- ESP Folder
+local HOOK_ESP = Instance.new("Folder")
+HOOK_ESP.Name = "HOOK_ESP"
+HOOK_ESP.Parent = CoreGui
+
+local Color3_Value = Color3_FromRGB(0, 255, 255)
+local Color3_Value_3 = Color3_FromRGB(25, 25, 25)
+local Color3_Value_4 = Color3_FromRGB(255, 255, 255)
+
+-- Main GUI
+local HookHub = Instance.new("ScreenGui")
+HookHub.Name = "HookHub"
+HookHub.Parent = CoreGui
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = HookHub
+MainFrame.BackgroundColor3 = Color3_FromRGB(12, 12, 12)
+MainFrame.Position = UDim2_New(0.5, -220, 0.5, -310)
+MainFrame.Size = UDim2_New(0, 440, 0, 620)
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+local UICorner = Instance.new("UICorner")
+UICorner.Parent = MainFrame
+UICorner.CornerRadius = UDim_New(0, 10)
+
+local UIStroke = Instance.new("UIStroke")
+UIStroke.Parent = MainFrame
+UIStroke.Color = Color3_Value
+UIStroke.Thickness = 2.5
+UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+
+-- Header
+local Frame_2 = Instance.new("Frame")
+Frame_2.Parent = MainFrame
+Frame_2.Size = UDim2_New(1, 0, 0, 75)
+Frame_2.BackgroundTransparency = 1
+
+local Frame_3 = Instance.new("Frame")
+Frame_3.Parent = Frame_2
+Frame_3.Size = UDim2_New(0, 65, 0, 30)
+Frame_3.Position = UDim2_New(0, 15, 0, 25)
+Frame_3.BackgroundColor3 = Color3_Value
+local UICorner_2 = Instance.new("UICorner")
+UICorner_2.Parent = Frame_3
+UICorner_2.CornerRadius = UDim_New(0, 5)
+
+local TextLabel = Instance.new("TextLabel")
+TextLabel.Parent = Frame_3
+TextLabel.Text = "Hook"
+TextLabel.Size = UDim2_New(1, 0, 1, 0)
+TextLabel.TextColor3 = Color3.new(0, 0, 0)
+TextLabel.Font = Enum.Font.GothamBold
+TextLabel.TextSize = 18
+TextLabel.BackgroundTransparency = 1
+
+local TextLabel_2 = Instance.new("TextLabel")
+TextLabel_2.Parent = Frame_2
+TextLabel_2.Text = "DUELS"
+TextLabel_2.Position = UDim2_New(0, 85, 0, 18)
+TextLabel_2.Size = UDim2_New(0, 100, 0, 25)
+TextLabel_2.TextColor3 = Color3_Value_4
+TextLabel_2.Font = Enum.Font.GothamBold
+TextLabel_2.TextSize = 22
+TextLabel_2.TextXAlignment = Enum.TextXAlignment.Left
+TextLabel_2.BackgroundTransparency = 1
+
+local TextLabel_3 = Instance.new("TextLabel")
+TextLabel_3.Parent = Frame_2
+TextLabel_3.Text = "discord.gg/hookhub"
+TextLabel_3.Position = UDim2_New(0, 85, 0, 42)
+TextLabel_3.Size = UDim2_New(0, 150, 0, 15)
+TextLabel_3.TextColor3 = Color3_Value
+TextLabel_3.Font = Enum.Font.GothamMedium
+TextLabel_3.TextSize = 11
+TextLabel_3.TextXAlignment = Enum.TextXAlignment.Left
+TextLabel_3.BackgroundTransparency = 1
+
+local SeparatorLine = Instance.new("Frame")
+SeparatorLine.Parent = Frame_2
+SeparatorLine.Name = "SeparatorLine"
+SeparatorLine.Size = UDim2_New(1, 0, 0, 1)
+SeparatorLine.Position = UDim2_New(0, 0, 0, 72)
+SeparatorLine.BackgroundColor3 = Color3_Value
+SeparatorLine.BorderSizePixel = 0
+
+local UIStroke_2 = Instance.new("UIStroke")
+UIStroke_2.Parent = SeparatorLine
+UIStroke_2.Color = Color3_Value
+UIStroke_2.Thickness = 1.5
+UIStroke_2.Transparency = 0.6
+
+-- Section Labels
+local TextLabel_4 = Instance.new("TextLabel")
+TextLabel_4.Parent = MainFrame
+TextLabel_4.Text = "COMBAT"
+TextLabel_4.Size = UDim2_New(0, 205, 0, 25)
+TextLabel_4.Position = UDim2_New(0, 15, 0, 80)
+TextLabel_4.TextColor3 = Color3_Value
+TextLabel_4.Font = Enum.Font.GothamBold
+TextLabel_4.TextSize = 14
+TextLabel_4.BackgroundTransparency = 1
+
+local TextLabel_5 = Instance.new("TextLabel")
+TextLabel_5.Parent = MainFrame
+TextLabel_5.Text = "MOVEMENT"
+TextLabel_5.Size = UDim2_New(0, 205, 0, 25)
+TextLabel_5.Position = UDim2_New(0, 230, 0, 80)
+TextLabel_5.TextColor3 = Color3_Value
+TextLabel_5.Font = Enum.Font.GothamBold
+TextLabel_5.TextSize = 14
+TextLabel_5.BackgroundTransparency = 1
+
+-- Scrolling Frames
+local ScrollingFrame = Instance.new("ScrollingFrame")
+ScrollingFrame.Parent = MainFrame
+ScrollingFrame.Position = UDim2_New(0, 15, 0, 110)
+ScrollingFrame.Size = UDim2_New(0, 200, 1, -175)
+ScrollingFrame.BackgroundTransparency = 1
+ScrollingFrame.ScrollBarThickness = 3
+ScrollingFrame.ScrollBarImageColor3 = Color3_Value
+
+local UIListLayout = Instance.new("UIListLayout")
+UIListLayout.Parent = ScrollingFrame
+UIListLayout.Padding = UDim_New(0, 8)
+UIListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+local ScrollingFrame_2 = Instance.new("ScrollingFrame")
+ScrollingFrame_2.Parent = MainFrame
+ScrollingFrame_2.Position = UDim2_New(0, 230, 0, 110)
+ScrollingFrame_2.Size = UDim2_New(0, 200, 1, -175)
+ScrollingFrame_2.BackgroundTransparency = 1
+ScrollingFrame_2.ScrollBarThickness = 3
+ScrollingFrame_2.ScrollBarImageColor3 = Color3_Value
+
+local UIListLayout_2 = Instance.new("UIListLayout")
+UIListLayout_2.Parent = ScrollingFrame_2
+UIListLayout_2.Padding = UDim_New(0, 8)
+UIListLayout_2.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+-- Canvas size connections
+UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    ScrollingFrame.CanvasSize = UDim2_New(0, 0, 0, UIListLayout.AbsoluteContentSize.Y + 20)
+end)
+
+UIListLayout_2:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    ScrollingFrame_2.CanvasSize = UDim2_New(0, 0, 0, UIListLayout_2.AbsoluteContentSize.Y + 20)
+end)
+
+-- UTILITY FUNCTIONS
+local function createToggle(parent, name, text)
+    local Frame = Instance.new("Frame")
+    Frame.Parent = parent
+    Frame.Size = UDim2_New(0, 190, 0, 36)
+    Frame.BackgroundColor3 = Color3_Value_3
+    local corner = Instance.new("UICorner")
+    corner.Parent = Frame
+    
+    local TextLabel = Instance.new("TextLabel")
+    TextLabel.Parent = Frame
+    TextLabel.Text = text
+    TextLabel.Size = UDim2_New(1, 0, 1, 0)
+    TextLabel.TextColor3 = Color3_Value_4
+    TextLabel.Font = Enum.Font.GothamMedium
+    TextLabel.TextSize = 11
+    TextLabel.TextXAlignment = Enum.TextXAlignment.Center
+    TextLabel.BackgroundTransparency = 1
+    
+    local TextButton = Instance.new("TextButton")
+    TextButton.Parent = Frame
+    TextButton.Size = UDim2_New(0, 34, 0, 18)
+    TextButton.Position = UDim2_New(1, -42, 0.5, -9)
+    TextButton.BackgroundColor3 = Color3_FromRGB(50, 50, 50)
+    TextButton.Text = ""
+    local btnCorner = Instance.new("UICorner")
+    btnCorner.Parent = TextButton
+    btnCorner.CornerRadius = UDim_New(1, 0)
+    
+    local Frame_6 = Instance.new("Frame")
+    Frame_6.Parent = TextButton
+    Frame_6.Size = UDim2_New(0, 14, 0, 14)
+    Frame_6.Position = UDim2_New(0, 2, 0.5, -7)
+    Frame_6.BackgroundColor3 = Color3_Value_4
+    local indCorner = Instance.new("UICorner")
+    indCorner.Parent = Frame_6
+    
+    -- Toggle functionality
+    local isEnabled = false
+    TextButton.MouseButton1Click:Connect(function()
+        isEnabled = not isEnabled
+        if isEnabled then
+            Frame_6:TweenPosition(UDim2_New(1, -16, 0.5, -7), "Out", "Back", 0.2)
+            TextButton.BackgroundColor3 = Color3_Value
+            toggles[name] = true
+            
+            -- Execute feature
+            if name == "SpeedBoost" then
+                if connections.SpeedBoost then connections.SpeedBoost:Disconnect() end
+                connections.SpeedBoost = RunService.Heartbeat:Connect(function()
+                    local char = LocalPlayer.Character
+                    if char and char:FindFirstChild("HumanoidRootPart") and char:FindFirstChild("Humanoid") then
+                        local hrp = char.HumanoidRootPart
+                        local hum = char.Humanoid
+                        if hum.MoveDirection.Magnitude > 0.1 then
+                            hrp.AssemblyLinearVelocity = Vector3_New(
+                                hrp.AssemblyLinearVelocity.X * HOOK_CONFIG.SPEED_VAL,
+                                hrp.AssemblyLinearVelocity.Y,
+                                hrp.AssemblyLinearVelocity.Z * HOOK_CONFIG.SPEED_VAL
+                            )
+                        end
+                    end
+                end)
+            elseif name == "AntiRagdoll" then
+                if connections.AntiRagdoll then connections.AntiRagdoll:Disconnect() end
+                connections.AntiRagdoll = RunService.Heartbeat:Connect(function()
+                    local char = LocalPlayer.Character
+                    if char and char:FindFirstChild("Humanoid") then
+                        local hum = char.Humanoid
+                        local state = hum:GetState()
+                        if state == Enum.HumanoidStateType.FallingDown or state == Enum.HumanoidStateType.Physics then
+                            hum:ChangeState(Enum.HumanoidStateType.Running)
+                        end
+                        hum.MaxHealth = math.huge
+                        hum.Health = math.huge
+                    end
+                end)
+            elseif name == "HitWhileStealing" then
+                if connections.HitWhileStealing then connections.HitWhileStealing:Disconnect() end
+                connections.HitWhileStealing = RunService.RenderStepped:Connect(function()
+                    local char = LocalPlayer.Character
+                    if char and char:FindFirstChild("HumanoidRootPart") and LocalPlayer.Backpack:FindFirstChild("Bat") then
+                        local hrp = char.HumanoidRootPart
+                        for _, player in pairs(Players:GetPlayers()) do
+                            if player ~= LocalPlayer and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+                                local dist = (hrp.Position - player.Character.HumanoidRootPart.Position).Magnitude
+                                if dist <= 4 then
+                                    local useItem = ReplicatedStorage:FindFirstChild("UseItem")
+                                    if useItem then useItem:FireServer("Bat") end
+                                end
+                            end
+                        end
+                    end
+                end)
+            elseif name == "AutoMedusa" then
+                if connections.AutoMedusa then connections.AutoMedusa:Disconnect() end
+                connections.AutoMedusa = RunService.Heartbeat:Connect(function()
+                    local char = LocalPlayer.Character
+                    if char and char:FindFirstChild("HumanoidRootPart") then
+                        local hrp = char.HumanoidRootPart
+                        local backpack = LocalPlayer.Backpack
+                        for _, tool in pairs(backpack:GetChildren()) do
+                            if tool:IsA("Tool") and string.find(string.lower(tool.Name), "medusa") then
+                                for _, player in pairs(Players:GetPlayers()) do
+                                    if player ~= LocalPlayer and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+                                        local dist = (hrp.Position - player.Character.HumanoidRootPart.Position).Magnitude
+                                        if dist <= HOOK_CONFIG.MEDUSA_RANGE then
+                                            local useItem = ReplicatedStorage:FindFirstChild("UseItem")
+                                            if useItem then useItem:FireServer(tool.Name) end
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end)
+            elseif name == "Spinbot" then
+                if connections.Spinbot then connections.Spinbot:Disconnect() end
+                connections.Spinbot = RunService.Heartbeat:Connect(function()
+                    local char = LocalPlayer.Character
+                    if char and char:FindFirstChild("HumanoidRootPart") then
+                        local hrp = char.HumanoidRootPart
+                        hrp.CFrame = hrp.CFrame * CFrame.Angles(0, math.rad(15), 0)
+                    end
+                end)
+            elseif name == "AutoSteal" then
+                print("Auto Steal activated - implement game-specific logic here")
+            elseif name == "InfJump" then
+                if connections.InfJump then connections.InfJump:Disconnect() end
+                connections.InfJump = UserInputService.JumpRequest:Connect(function()
+                    local char = LocalPlayer.Character
+                    if char and char:FindFirstChild("HumanoidRootPart") then
+                        char.HumanoidRootPart.Velocity = Vector3_New(
+                            char.HumanoidRootPart.Velocity.X,
+                            50,
+                            char.HumanoidRootPart.Velocity.Z
+                        )
+                    end
+                end)
+            elseif name == "SpeedWhileStealing" then
+                if connections.SpeedWhileStealing then connections.SpeedWhileStealing:Disconnect() end
+                connections.SpeedWhileStealing = RunService.Heartbeat:Connect(function()
+                    local char = LocalPlayer.Character
+                    if char and char:FindFirstChild("HumanoidRootPart") and char:FindFirstChild("Humanoid") then
+                        local hrp = char.HumanoidRootPart
+                        local hum = char.Humanoid
+                        if hum.MoveDirection.Magnitude > 0.1 then
+                            hrp.AssemblyLinearVelocity = Vector3_New(
+                                hrp.AssemblyLinearVelocity.X * HOOK_CONFIG.STEAL_SPEED_VAL,
+                                hrp.AssemblyLinearVelocity.Y,
+                                hrp.AssemblyLinearVelocity.Z * HOOK_CONFIG.STEAL_SPEED_VAL
+                            )
+                        end
+                    end
+                end)
+            elseif name == "Unwalk" then
+                local char = LocalPlayer.Character
+                if char then
+                    local animate = char:WaitForChild("Animate")
+                    local animations = {"run", "walk", "jump", "idle", "fall", "climb", "swim", "sit"}
+                    for _, animType in pairs(animations) do
+                        local animFolder = animate:FindFirstChild(animType)
+                        if animFolder then
+                            for _, anim in pairs(animFolder:GetChildren()) do
+                                if anim:IsA("Animation") then
+                                    anim.AnimationId = "rbxassetid://0"
+                                end
+                            end
+                        end
+                    end
+                end
+            elseif name == "PlayerESP" then
+                -- ESP already created in loop below
+            end
+        else
+            Frame_6:TweenPosition(UDim2_New(0, 2, 0.5, -7), "Out", "Back", 0.2)
+            TextButton.BackgroundColor3 = Color3_FromRGB(50, 50, 50)
+            toggles[name] = false
+            
+            -- Disconnect feature
+            if connections[name] then
+                connections[name]:Disconnect()
+                connections[name] = nil
+            end
+        end
+    end)
+    
+    return Frame
+end
+
+local function createSlider(parent, name, text, min, max, default)
+    local Frame = Instance.new("Frame")
+    Frame.Parent = parent
+    Frame.Size = UDim2_New(0, 190, 0, 50)
+    Frame.BackgroundTransparency = 1
+    
+    local TextLabel = Instance.new("TextLabel")
+    TextLabel.Parent = Frame
+    TextLabel.Text = text
+    TextLabel.Size = UDim2_New(1, 0, 0, 20)
+    TextLabel.TextColor3 = Color3_Value_4
+    TextLabel.Font = Enum.Font.Gotham
+    TextLabel.TextSize = 11
+    TextLabel.TextXAlignment = Enum.TextXAlignment.Center
+    TextLabel.BackgroundTransparency = 1
+    
+    local ValueLabel = Instance.new("TextLabel")
+    ValueLabel.Parent = Frame
+    ValueLabel.Text = tostring(default)
+    ValueLabel.Size = UDim2_New(0, 30, 0, 20)
+    ValueLabel.Position = UDim2_New(1, -35, 0, 0)
+    ValueLabel.TextColor3 = Color3_Value
+    ValueLabel.Font = Enum.Font.GothamBold
+    ValueLabel.TextSize = 10
+    ValueLabel.BackgroundTransparency = 1
+    
+    local SliderBg = Instance.new("Frame")
+    SliderBg.Parent = Frame
+    SliderBg.Size = UDim2_New(1, -10, 0, 6)
+    SliderBg.Position = UDim2_New(0, 5, 0, 32)
+    SliderBg.BackgroundColor3 = Color3_Value_3
+    local bgCorner = Instance.new("UICorner")
+    bgCorner.Parent = SliderBg
+    
+    local SliderFill = Instance.new("Frame")
+    SliderFill.Parent = SliderBg
+    SliderFill.Size = UDim2_New((default - min) / (max - min), 0, 1, 0)
+    SliderFill.BackgroundColor3 = Color3_Value
+    local fillCorner = Instance.new("UICorner")
+    fillCorner.Parent = SliderFill
+    
+    local Knob = Instance.new("Frame")
+    Knob.Parent = SliderFill
+    Knob.Size = UDim2_New(0, 12, 0, 12)
+    Knob.Position = UDim2_New(1, -6, 0.5, -6)
+    Knob.BackgroundColor3 = Color3_Value_4
+    local knobCorner = Instance.new("UICorner")
+    knobCorner.Parent = Knob
+    
+    local SliderBtn = Instance.new("TextButton")
+    SliderBtn.Parent = SliderBg
+    SliderBtn.Size = UDim2_New(1, 0, 1, 0)
+    SliderBtn.BackgroundTransparency = 1
+    SliderBtn.Text = ""
+    
+    local dragging = false
+    SliderBtn.MouseButton1Down:Connect(function()
+        dragging = true
+    end)
+    
+    UserInputService.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 then
+            dragging = false
+        end
+    end)
+    
+    RunService.RenderStepped:Connect(function()
+        if dragging then
+            local mousePos = UserInputService:GetMouseLocation()
+            local screenSize = workspace.CurrentCamera.ViewportSize
+            local relativeX = math.clamp((mousePos.X - SliderBg.AbsolutePosition.X) / SliderBg.AbsoluteSize.X, 0, 1)
+            local value = math.floor(min + (max - min) * relativeX)
+            
+            SliderFill.Size = UDim2_New(relativeX, 0, 1, 0)
+            ValueLabel.Text = tostring(value)
+            
+            if name == "BoostSpeed" then
+                HOOK_CONFIG.SPEED_VAL = value
+            elseif name == "MedusaRange" then
+                HOOK_CONFIG.MEDUSA_RANGE = value
+            elseif name == "SpinSpeed" then
+                HOOK_CONFIG.SPINBOT_SPEED = value / 10
+            elseif name == "StealSpeed" then
+                HOOK_CONFIG.STEAL_SPEED_VAL = value
+            end
+        end
+    end)
+    
+    return Frame
+end
+
+-- Close Button
+local TextButton_21 = Instance.new("TextButton")
+TextButton_21.Parent = Frame_2
+TextButton_21.Size = UDim2_New(0, 24, 0, 24)
+TextButton_21.Position = UDim2_New(1, -34, 0, 28)
+TextButton_21.Text = "X"
+TextButton_21.BackgroundColor3 = Color3_FromRGB(255, 50, 50)
+TextButton_21.TextColor3 = Color3_Value_4
+TextButton_21.Font = Enum.Font.GothamBold
+local closeCorner = Instance.new("UICorner")
+closeCorner.Parent = TextButton_21
+
+TextButton_21.MouseButton1Click:Connect(function()
+    HookHub:Destroy()
+    for _, conn in pairs(connections) do
+        if conn then conn:Disconnect() end
+    end
+end)
+
+-- Create ALL buttons with PREMIUM functionality
+
+-- COMBAT SECTION
+createToggle(ScrollingFrame, "SpeedBoost", "Speed Boost")
+createSlider(ScrollingFrame, "BoostSpeed", "Boost Speed", 1, 20, 1)
+createToggle(ScrollingFrame, "AntiRagdoll", "Anti Ragdoll")
+createToggle(ScrollingFrame, "HitWhileStealing", "Hit While Stealing")
+createToggle(ScrollingFrame, "AutoMedusa", "Auto Medusa")
+createSlider(ScrollingFrame, "MedusaRange", "Medusa Range", 1, 20, 10)
+createToggle(ScrollingFrame, "Spinbot", "Spinbot")
+createSlider(ScrollingFrame, "SpinSpeed", "Spin Speed", 0, 20, 5)
+createToggle(ScrollingFrame, "AutoSteal", "Auto Steal")
+
+-- MOVEMENT SECTION
+createToggle(ScrollingFrame_2, "InfJump", "Inf Jump")
+createToggle(ScrollingFrame_2, "SpeedWhileStealing", "Speed While Stealing")
+createSlider(ScrollingFrame_2, "StealSpeed", "Steal Speed", 1, 31, 1)
+createToggle(ScrollingFrame_2, "Unwalk", "Unwalk")
+createToggle(ScrollingFrame_2, "PlayerESP", "Player ESP")
+
+-- Player ESP Setup (runs once)
+spawn(function()
+    RunService.RenderStepped:Connect(function()
+        if toggles.PlayerESP then
+            for _, player in pairs(Players:GetPlayers()) do
+                if player ~= LocalPlayer and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+                    local char = player.Character
+                    local hrp = char.HumanoidRootPart
+                    
+                    -- Check if ESP already exists
+                    if not HOOK_ESP:FindFirstChild(player.Name .. "_BOX") then
+                        local box = Instance.new("BoxHandleAdornment")
+                        box.Name = player.Name .. "_BOX"
+                        box.Adornee = hrp
+                        box.AlwaysOnTop = true
+                        box.ZIndex = 5
+                        box.Size = Vector3_New(4, 6, 4)
+                        box.Color3 = player.TeamColor.Color
+                        box.Transparency = 0.7
+                        box.Parent = HOOK_ESP
+                        
+                        local billboard = Instance.new("BillboardGui")
+                        billboard.Name = player.Name .. "_NAME"
+                        billboard.Adornee = hrp
+                        billboard.Size = UDim2_New(0, 200, 0, 50)
+                        billboard.StudsOffset = Vector3_New(0, 3.5, 0)
+                        billboard.AlwaysOnTop = true
+                        billboard.MaxDistance = 1000
+                        billboard.Parent = HOOK_ESP
+                        
+                        local nameLabel = Instance.new("TextLabel")
+                        nameLabel.Name = "NameLabel"
+                        nameLabel.Size = UDim2_New(1, 0, 0.5, 0)
+                        nameLabel.BackgroundTransparency = 1
+                        nameLabel.Text = player.Name
+                        nameLabel.TextColor3 = Color3_FromRGB(255, 255, 255)
+                        nameLabel.TextStrokeColor3 = Color3_FromRGB(0, 0, 0)
+                        nameLabel.TextStrokeTransparency = 0
+                        nameLabel.TextSize = 14
+                        nameLabel.Font = Enum.Font.GothamBold
+                        nameLabel.Parent = billboard
+                        
+                        local distLabel = Instance.new("TextLabel")
+                        distLabel.Name = "DistanceLabel"
+                        distLabel.Size = UDim2_New(1, 0, 0.5, 0)
+                        distLabel.Position = UDim2_New(0, 0, 0.5, 0)
+                        distLabel.BackgroundTransparency = 1
+                        distLabel.Text = "0 studs"
+                        distLabel.TextColor3 = Color3_FromRGB(255, 255, 255)
+                        distLabel.TextStrokeColor3 = Color3_FromRGB(0, 0, 0)
+                        distLabel.TextStrokeTransparency = 0
+                        distLabel.TextSize = 12
+                        distLabel.Font = Enum.Font.Gotham
+                        distLabel.Parent = billboard
+                    end
+                end
+            end
+        end
+    end)
+end)
+
+-- Global connections
+connections.GlobalJump = UserInputService.JumpRequest:Connect(function()
+    if toggles.InfJump then
+        local char = LocalPlayer.Character
+        if char and char:FindFirstChild("HumanoidRootPart") then
+            char.HumanoidRootPart.Velocity = Vector3_New(
+                char.HumanoidRootPart.Velocity.X,
+                50,
+                char.HumanoidRootPart.Velocity.Z
+            )
+        end
+    end
+end)
+
+-- Character respawn handler
+LocalPlayer.CharacterAdded:Connect(function()
+    task.wait(1)
+    if toggles.Unwalk then
+        local char = LocalPlayer.Character
+        if char then
+            local animate = char:WaitForChild("Animate")
+            local animations = {"run", "walk", "jump", "idle", "fall", "climb", "swim", "sit"}
+            for _, animType in pairs(animations) do
+                local animFolder = animate:FindFirstChild(animType)
+                if animFolder then
+                    for _, anim in pairs(animFolder:GetChildren()) do
+                        if anim:IsA("Animation") then
+                            anim.AnimationId = "rbxassetid://0"
+                        end
+                    end
+                end
+            end
+        end
+    end
+end)
